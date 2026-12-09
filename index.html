@@ -4,8 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Peta Lot Tanah</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#12261c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Peta Lot TRG">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="application-name" content="Peta Lot TRG">
 <meta name="claude:search" content="Peta lot tanah untuk projek hartanah: setiap lot ditanda pada peta titik dengan warna status jualan. Tapis ikut daerah, mukim, no. lot, kategori, jenis hartanah, julat harga, keluasan dan status, dan susun ikut harga atau keluasan. Seperti senarai inventori ejen hartanah dengan peta.">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -47,7 +56,8 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
   <div class="top">
     <div><h1>Peta Lot Tanah</h1><p>Lot tanah dan hartanah di Terengganu, dengan peta satelit.</p></div>
     <div class="contact"><span>Berminat? Hubungi <b class="num">019-706 1286</b></span>
-      <div class="acts"><a class="btn pri" href="https://wa.me/60197061286?text=Salam%2C%20saya%20berminat%20dengan%20lot%20di%20peta%20tanah%20anda." target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="tel:+60197061286">Telefon</a></div></div>
+      <div class="acts"><a class="btn pri" href="https://wa.me/60197061286?text=Salam%2C%20saya%20berminat%20dengan%20lot%20di%20peta%20tanah%20anda." target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="tel:+60197061286">Telefon</a><button class="btn" type="button" id="install" hidden>Pasang app</button></div>
+      <small id="iosTip" hidden>Pasang di iPhone: tekan butang Kongsi, kemudian "Add to Home Screen".</small></div>
   </div>
   <div class="stats">
     <div class="st" style="--c:var(--ok)"><b class="num" id="sOk">–</b><span>Belum terjual</span></div>
@@ -128,7 +138,7 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 </section>
 
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="vendor/leaflet/leaflet.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -215,6 +225,12 @@ fetch('data/lots.json?v='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}
   $('note').textContent='Tekan titik atau sempadan lot di peta untuk maklumat. Untuk tanya mana-mana lot, WhatsApp 019-706 1286.';render();
 }).catch(()=>{$('note').textContent='Gagal memuatkan data/lots.json.';});
 }
+{let dp;const ib=document.getElementById('install'),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;ib.hidden=false;});
+ib.addEventListener('click',async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;ib.hidden=true;});
+addEventListener('appinstalled',()=>{ib.hidden=true;});
+if(!standalone&&/iPhone|iPad|iPod/.test(navigator.userAgent))document.getElementById('iosTip').hidden=false;}
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 </body>
 </html>

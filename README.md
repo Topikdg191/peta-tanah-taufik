@@ -24,3 +24,12 @@ Lot baru ditambah di hujung fail (susunan "Terbaru ditambah" ikut susunan fail).
 
 Peta ini awam dan boleh dikongsi dengan pelanggan. Setiap lot ada butang WhatsApp ke 019-706 1286.
 Jangan letak nama pemilik atau no. geran penuh.
+
+## App di telefon
+
+Buka laman ini, kemudian:
+- **iPhone (Safari):** Kongsi → Add to Home Screen
+- **Android (Chrome):** tekan butang "Pasang app", atau menu ⋮ → Install app
+
+App bernama **Peta Lot TRG**. Untuk tukar nama, sunting `short_name` dalam `manifest.webmanifest`
+dan `apple-mobile-web-app-title` dalam `index.html`. Ikon ada dalam folder `icons/`.
