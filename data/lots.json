@@ -1,0 +1,18 @@
+[
+  {
+    "id": "lot1481serada",
+    "lot": "Lot 1481",
+    "projek": "",
+    "kawasan": "Serada, Marang",
+    "negeri": "Terengganu",
+    "kategori": "Pertanian",
+    "status": "Belum terjual",
+    "luas": 0,
+    "unit": "ekar",
+    "harga": 0,
+    "lat": 5.250111,
+    "lng": 103.058471,
+    "nota": "Bersempadan jalan di utara.",
+    "sempadan": []
+  }
+]

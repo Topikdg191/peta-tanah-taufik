@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peta Lot Tanah</title>
+<meta name="claude:search" content="Peta lot tanah untuk projek hartanah: setiap lot ditanda pada peta titik dengan warna status jualan. Tapis ikut julat harga, kawasan, kategori tanah dan status, susun ikut harga atau keluasan, serta tambah, sunting dan padam lot. Seperti senarai inventori ejen hartanah dengan peta.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: kerja harian ejen/jurukur — jelas, padat, cepat dibaca di phone
+   IDEA: pelan ukur + buku inventori lot; pancang oren jurukur sebagai aksen
+   PICTURE: peta titik lot berwarna status, di atas grid koordinat
+   COLOUR and TYPE: putih, dakwat hijau hutan, oren pancang; Archivo + Inter
+   LAYOUT: ringkasan, penapis, peta, senarai kad; satu lajur di phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1a14);--ink:light-dark(#12261c,#e6efe9);--mute:light-dark(#5b6b62,#9fb2a7);--line:light-dark(#dfe6e1,#24362c);--card:light-dark(#f5f8f6,#15241c);--acc:#e8590c;--ok:#2f9e44;--hold:#f59f00;--sold:#e03131}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,14px)}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding:22px 0 10px;display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
+.top h1{font-size:clamp(30px,5vw,46px);font-weight:800}
+.top p{margin:6px 0 0;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.st{background:var(--card);border-radius:12px;padding:12px 14px;border-top:4px solid var(--c,var(--ink))}
+.st b{display:block;font:800 clamp(22px,4vw,30px)/1.1 Archivo,sans-serif}
+.st span{font-size:13px;color:var(--mute)}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#note{font-size:13px;color:var(--mute);margin:0 0 8px}
+</style>
+<header class="wrap">
+  <div class="top">
+    <div><h1>Peta Lot Tanah</h1><p>Lot terjual, tempahan dan belum dijual, dengan peta satelit.</p></div>
+    
+  </div>
+  <div class="stats">
+    <div class="st" style="--c:var(--ok)"><b class="num" id="sOk">–</b><span>Belum terjual</span></div>
+    <div class="st" style="--c:var(--hold)"><b class="num" id="sHold">–</b><span>Tempahan</span></div>
+    <div class="st" style="--c:var(--sold)"><b class="num" id="sSold">–</b><span>Terjual</span></div>
+    <div class="st" style="--c:var(--acc)"><b class="num" id="sVal">–</b><span>Nilai belum terjual</span></div>
+  </div>
+  <p id="note">Memuatkan data…</p>
+</header>
+
+<style>
+.filters{display:grid;grid-template-columns:2fr repeat(3,minmax(0,1fr));gap:10px;padding:12px;background:var(--card);border-radius:14px}
+.filters label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute);font-weight:500}
+.filters input,.filters select{min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.range{display:flex;gap:6px;align-items:center}.range input{width:100%}
+.chips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media(max-width:800px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}}
+</style>
+<section class="wrap">
+  <div class="filters">
+    <label class="q">Cari (no. lot, projek, kawasan, nota)<input id="fQ" type="search" placeholder="cth: Marang, Lot 1481"></label>
+    <label>Kawasan<select id="fArea"><option value="">Semua kawasan</option></select></label>
+    <label>Kategori tanah<select id="fCat"><option value="">Semua</option><option>Pertanian</option><option>Bangunan</option><option>Perusahaan</option></select></label>
+    <label>Susun ikut<select id="fSort">
+      <option value="pa">Harga: rendah → tinggi</option><option value="pd">Harga: tinggi → rendah</option>
+      <option value="aa">Keluasan: kecil → besar</option><option value="ad">Keluasan: besar → kecil</option>
+      <option value="ua">Harga sekaki persegi: rendah → tinggi</option><option value="n">Terbaru ditambah</option></select></label>
+    <label class="q">Julat harga (RM)<span class="range"><input id="fMin" type="number" inputmode="numeric" placeholder="Min, cth 10000"><span>–</span><input id="fMax" type="number" inputmode="numeric" placeholder="Maks, cth 40000"></span></label>
+    <div class="chips" id="stChips" role="group" aria-label="Status">
+      <button class="chip" type="button" data-s="" aria-pressed="true">Semua status</button>
+      <button class="chip" type="button" data-s="Belum terjual" aria-pressed="false">Belum terjual</button>
+      <button class="chip" type="button" data-s="Tempahan" aria-pressed="false">Tempahan</button>
+      <button class="chip" type="button" data-s="Terjual" aria-pressed="false">Terjual</button>
+      <button class="chip" type="button" id="clearF">Kosongkan penapis</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.mapbox{position:relative;margin:14px 0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+#map{height:clamp(300px,48vh,480px);background-color:light-dark(#eef3ef,#101d16);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:40px 40px}
+.leaflet-container{font:14px/1.4 Inter,sans-serif}
+.legend{position:absolute;left:10px;bottom:10px;z-index:500;background:var(--bg);border-radius:10px;padding:6px 10px;font-size:13px;display:flex;gap:10px;flex-wrap:wrap;box-shadow:0 2px 8px #0002}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:middle}
+.mapnote{font-size:13px;color:var(--mute);margin:-6px 0 10px}
+</style>
+<section class="wrap">
+  <div class="mapbox"><div id="map" aria-label="Peta titik lot"></div>
+    <div class="legend"><span><i class="dot" style="background:var(--ok)"></i>Belum terjual</span><span><i class="dot" style="background:var(--hold)"></i>Tempahan</span><span><i class="dot" style="background:var(--sold)"></i>Terjual</span></div>
+  </div>
+  <p class="mapnote">Tukar paparan Satelit / Jalan di penjuru kanan atas peta.</p>
+</section>
+
+<style>
+.listhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:6px 0 10px}
+.listhead h2{font-size:22px}
+#count{color:var(--mute);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;padding-bottom:40px}
+.lot{background:var(--card);border-radius:14px;padding:14px;border-left:5px solid var(--c);display:flex;flex-direction:column;gap:6px}
+.lot h3{margin:0;font:700 18px/1.2 Archivo,sans-serif}
+.badge{align-self:flex-start;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--c);color:#fff}
+.lot .price{font:800 24px/1.1 Archivo,sans-serif}
+.meta{font-size:14px;color:var(--mute)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.acts a,.acts button{min-height:40px;display:inline-flex;align-items:center;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);font-size:14px;color:var(--ink);text-decoration:none;cursor:pointer}
+.empty{padding:30px;text-align:center;color:var(--mute);background:var(--card);border-radius:14px;grid-column:1/-1}
+</style>
+<section class="wrap">
+  <div class="listhead"><h2>Senarai lot</h2><span id="count"></span></div>
+  <div class="grid" id="list"></div>
+</section>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COL={'Belum terjual':'#2f9e44','Tempahan':'#f59f00','Terjual':'#e03131'};
+const KPS={ekar:43560,hektar:107639,kps:1};
+const rm=n=>'RM'+Math.round(n).toLocaleString('en-MY');
+const rmShort=n=>n>=1e6?'RM'+(n/1e6).toFixed(2).replace(/\.?0+$/,'')+'j':rm(n);
+const toKps=l=>(+l.luas||0)*(KPS[l.unit]||1);
+const luasTxt=l=>{if(!(+l.luas))return 'Keluasan belum diisi';const v=(+l.luas||0).toLocaleString('en-MY',{maximumFractionDigits:3});return l.unit==='kps'?v+' kps':v+' '+l.unit+' ('+Math.round(toKps(l)).toLocaleString('en-MY')+' kps)'};
+let lots=[],status='';
+
+const map=L.map('map',{zoomControl:true}).setView([5.1,103.0],9);
+const sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Imej &copy; Esri'});
+const lbl=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19});
+const osm=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'});
+const satG=L.layerGroup([sat,lbl]).addTo(map);
+L.control.layers({'Satelit':satG,'Jalan':osm}).addTo(map);
+const bLayer=L.layerGroup().addTo(map);
+const layer=L.layerGroup().addTo(map);
+
+function filtered(){
+  const q=$('fQ').value.trim().toLowerCase(),a=$('fArea').value,c=$('fCat').value;
+  const mn=parseFloat($('fMin').value),mx=parseFloat($('fMax').value);
+  let r=lots.filter(l=>(!status||l.status===status)&&(!a||l.kawasan===a)&&(!c||l.kategori===c)
+    &&(isNaN(mn)||+l.harga>=mn)&&(isNaN(mx)||+l.harga<=mx)
+    &&(!q||[l.lot,l.projek,l.kawasan,l.negeri,l.nota].join(' ').toLowerCase().includes(q)));
+  const s=$('fSort').value,f={pa:(x,y)=>x.harga-y.harga,pd:(x,y)=>y.harga-x.harga,aa:(x,y)=>toKps(x)-toKps(y),ad:(x,y)=>toKps(y)-toKps(x),ua:(x,y)=>x.harga/toKps(x)-y.harga/toKps(y),n:(x,y)=>(y.dibuat||0)-(x.dibuat||0)}[s];
+  return r.sort(f);
+}
+function gmap(l){return l.lat!=null&&l.lng!=null?'https://www.google.com/maps?q='+encodeURIComponent(l.lat+','+l.lng):null}
+
+function render(){
+  const by=s=>lots.filter(l=>l.status===s);
+  $('sOk').textContent=by('Belum terjual').length;$('sHold').textContent=by('Tempahan').length;$('sSold').textContent=by('Terjual').length;
+  $('sVal').textContent=rmShort(by('Belum terjual').concat(by('Tempahan')).reduce((t,l)=>t+(+l.harga||0),0));
+  const areas=[...new Set(lots.map(l=>l.kawasan).filter(Boolean))].sort();
+  const cur=$('fArea').value;
+  $('fArea').innerHTML='<option value="">Semua kawasan</option>'+areas.map(a=>`<option${a===cur?' selected':''}>${esc(a)}</option>`).join('');
+  $('areaList').innerHTML=areas.map(a=>`<option value="${esc(a)}">`).join('');
+  const r=filtered();
+  $('count').textContent=r.length+' daripada '+lots.length+' lot';
+  $('list').innerHTML=r.length?r.map(l=>{const g=gmap(l),u=toKps(l)?l.harga/toKps(l):0;return `
+    <article class="lot" style="--c:${COL[l.status]||'#888'}">
+      <span class="badge">${esc(l.status)}${l.contoh?' · contoh':''}</span>
+      <h3>${esc(l.lot)}${l.projek?' · '+esc(l.projek):''}</h3>
+      <div class="price num">${+l.harga?rm(+l.harga):'Harga belum diisi'}</div>
+      <div class="meta">${esc(l.kawasan)}${l.negeri?', '+esc(l.negeri):''} · ${esc(l.kategori)}</div>
+      <div class="meta num">${esc(luasTxt(l))}${u?' · RM'+u.toFixed(2)+'/kps':''}</div>
+      ${l.nota?`<div class="meta">${esc(l.nota)}</div>`:''}
+      <div class="acts">${g?`<a href="${g}" target="_blank" rel="noopener">Buka di Google Maps</a><button type="button" data-fly="${esc(l.id)}">Lihat di peta</button>`:''}</div>
+    </article>`}).join(''):`<div class="empty">${lots.length?'Tiada lot padan dengan penapis ini.':'Belum ada lot. Tekan "+ Tambah lot" untuk mula.'}</div>`;
+  layer.clearLayers();bLayer.clearLayers();const pts=[];
+  r.forEach(l=>{if(Array.isArray(l.sempadan)&&l.sempadan.length>2){L.polygon(l.sempadan,{color:COL[l.status]||'#888',weight:3,fillOpacity:.25}).addTo(bLayer);}
+    if(l.lat==null||l.lng==null)return;const g=gmap(l);
+    L.circleMarker([l.lat,l.lng],{radius:9,color:'#fff',weight:2,fillColor:COL[l.status]||'#888',fillOpacity:.95})
+     .bindPopup(`<b>${esc(l.lot)}</b><br>${esc(l.kawasan)} · ${esc(l.kategori)}<br>${esc(luasTxt(l))}<br><b>${+l.harga?rm(+l.harga):'Harga belum diisi'}</b> · ${esc(l.status)}<br><a href="${g}" target="_blank" rel="noopener">Google Maps</a>`)
+     .bindTooltip(esc(l.lot),{direction:'top',offset:[0,-8]}).addTo(layer);pts.push([l.lat,l.lng]);});
+  if(pts.length)map.fitBounds(pts,{padding:[40,40],maxZoom:13});
+}
+
+['fQ','fMin','fMax'].forEach(i=>$(i).addEventListener('input',render));
+['fArea','fCat','fSort'].forEach(i=>$(i).addEventListener('change',render));
+$('stChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+  if(b.id==='clearF'){['fQ','fMin','fMax'].forEach(i=>$(i).value='');$('fArea').value='';$('fCat').value='';status='';}
+  else status=b.dataset.s;
+  document.querySelectorAll('#stChips [data-s]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.s===status));render();});
+$('list').addEventListener('click',e=>{const f=e.target.closest("[data-fly]");
+  if(f){const l=lots.find(x=>x.id===f.dataset.fly);if(l){map.setView([l.lat,l.lng],15);$('map').scrollIntoView({behavior:'smooth',block:'center'});}}
+});
+
+render();
+fetch('data/lots.json?v='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  lots=(Array.isArray(d)?d:[]).map((l,i)=>({id:l.id||('l'+i),...l}));
+  $('note').textContent='Kemas kini data: sunting fail data/lots.json di GitHub.';render();
+}).catch(()=>{$('note').textContent='Gagal memuatkan data/lots.json.';});
+}
+</script>
+</body>
+</html>
