@@ -13,7 +13,24 @@
     "harga": 100000,
     "lat": 5.250111,
     "lng": 103.058471,
-    "nota": "Bersempadan jalan di utara.",
-    "sempadan": []
+    "nota": "Bersempadan jalan di utara. Sempadan di peta ialah anggaran daripada tangkap layar MyLot.",
+    "sempadan": [
+      [
+        5.250812,
+        103.058034
+      ],
+      [
+        5.250637,
+        103.058454
+      ],
+      [
+        5.249549,
+        103.058855
+      ],
+      [
+        5.249546,
+        103.05846
+      ]
+    ]
   }
 ]
