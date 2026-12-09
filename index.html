@@ -160,7 +160,7 @@ function render(){
   const areas=[...new Set(lots.map(l=>l.kawasan).filter(Boolean))].sort();
   const cur=$('fArea').value;
   $('fArea').innerHTML='<option value="">Semua kawasan</option>'+areas.map(a=>`<option${a===cur?' selected':''}>${esc(a)}</option>`).join('');
-  $('areaList').innerHTML=areas.map(a=>`<option value="${esc(a)}">`).join('');
+  const dl=$('areaList');if(dl)dl.innerHTML='';
   const r=filtered();
   $('count').textContent=r.length+' daripada '+lots.length+' lot';
   $('list').innerHTML=r.length?r.map(l=>{const g=gmap(l),u=toKps(l)?l.harga/toKps(l):0;return `
