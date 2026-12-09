@@ -24,3 +24,6 @@ Setiap blok: baris atas = stesen belakang (BS), tengah = stesen diduduki + jenis
 - Piket Terabas P1,P2,P4,P6,P10 (tanda bulat merah); BKL asal 5,7,8,11,12 (merah); BKB baharu 3,9 (biru).
 - Label: "DATUM 2-1 : 34.087 m (280"39'02)", "DFT 6-10 : 65.487 m (Ralat 0.000 m)", bering & jarak garisan sempadan (cth 12-5 102°10'59 64.173; 11-12 43°12'29 23.881; 5-7 223°23'01 34.218; 7-8 290°42'21 26.329; 11-8 290°42'20 33.083; 3-9 39°19'47 27.661), keluasan PETAK (1) 654 m², PETAK (2) 941 m², anak panah utara, skala bar 0–20 m, petunjuk dan tajuk "PELAN TERABAS & PECAH SEMPADAN — LOT 86451".
 - Pengiraan semula koordinat (bering purata + Bowditch) memberi keluasan 653.52 m² dan 941.00 m² (dibundar 654 / 941 ✓) dan bering sempadan dalam lingkungan 0–3" daripada pelan; jarak sepadan ±0.001 m. Perbezaan kecil bering (cth 5-7: kira 223°22'58" lawan pelan 223°23'01") — kaedah tepat (pelarasan cerapan sisi / bundar) PERLU DISAHKAN dengan pengguna.
+
+## Pengesahan pengguna (09/12/2026)
+- "CLASS 1" / "[CLS 1]" dalam app pengguna = **ukuran bandar**, menggunakan had tikaian lurus **1:8000** (sepadan dengan nota spesifikasi data KPUP 6/2009: "First class survey can have only 1:8000 ratio or less"). Had bering tetap 15"√n (PUK 2009 Per. 41(1)(a); KPUP 6/2009 4.12.1).
