@@ -27,3 +27,4 @@ Setiap blok: baris atas = stesen belakang (BS), tengah = stesen diduduki + jenis
 
 ## Pengesahan pengguna (09/12/2026)
 - "CLASS 1" / "[CLS 1]" dalam app pengguna = **ukuran bandar**, menggunakan had tikaian lurus **1:8000** (sepadan dengan nota spesifikasi data KPUP 6/2009: "First class survey can have only 1:8000 ratio or less"). Had bering tetap 15"√n (PUK 2009 Per. 41(1)(a); KPUP 6/2009 4.12.1).
+- Pengguna mahu app menyokong juga **"CLASS 2" = ukuran luar bandar, had tikaian lurus 1:4000** (keputusan pengguna; nisbah 1:4000 juga muncul dalam PUK 2009 takrif "Pelan pra-hitungan"). Had bering untuk kedua-dua kelas: 15"√n mengikut PUK 2009 Per. 41(1)(a).
