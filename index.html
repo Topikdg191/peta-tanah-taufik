@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Peta Lot TRG">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="application-name" content="Peta Lot TRG">
-<meta name="description" content="Peta lot tanah dan hartanah di Terengganu dan Kelantan, dengan peta satelit, harga, keluasan dan status jualan.">
+<meta name="description" content="Peta lot tanah dan hartanah di Terengganu, dengan peta satelit, harga, keluasan dan status jualan.">
 <script>
 // Tema dipasang sebelum halaman dilukis supaya tiada kelipan
 (function(){var t=localStorage.getItem('tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;})();
@@ -219,7 +219,7 @@ dialog.sheet::backdrop{background:#000a;backdrop-filter:blur(2px)}
 
 <header class="wrap appbar">
   <img src="icons/icon-192.png" alt="">
-  <div class="t"><h1>Peta Lot Tanah</h1><p id="subtitle">Terengganu · Kelantan</p></div>
+  <div class="t"><h1>Peta Lot Tanah</h1><p>Terengganu</p></div>
   <button class="round" type="button" id="themeBtn" aria-label="Tukar tema"><svg class="i"><use href="#i-auto"/></svg></button>
 </header>
 
@@ -285,7 +285,7 @@ dialog.sheet::backdrop{background:#000a;backdrop-filter:blur(2px)}
   <div class="sh"><h2 id="hFilter">Penapis</h2><button class="round" type="button" data-close aria-label="Tutup"><svg class="i"><use href="#i-x"/></svg></button></div>
   <div class="sb">
     <div class="grp"><h3>Lokasi</h3>
-      <div class="two"><label class="fld">Negeri<select id="fNeg"></select></label><label class="fld">Daerah / jajahan<select id="fDae"></select></label></div>
+      <div class="two"><label class="fld">Negeri<select id="fNeg" disabled><option value="">Terengganu</option></select></label><label class="fld">Daerah<select id="fDae"></select></label></div>
       <label class="fld">Mukim<select id="fMuk"></select></label>
     </div>
     <div class="grp"><h3>Hartanah</h3>
@@ -307,8 +307,9 @@ dialog.sheet::backdrop{background:#000a;backdrop-filter:blur(2px)}
   <div class="sh"><h2 id="hLot">Tambah lot</h2><button class="round" type="button" data-close aria-label="Tutup"><svg class="i"><use href="#i-x"/></svg></button></div>
   <div class="sb">
     <div class="grp"><h3>Lokasi</h3>
-      <div class="two"><label class="fld">Negeri<select name="negeri" id="eNeg" required></select></label><label class="fld">Daerah / jajahan<select name="daerah" id="eDae" required></select></label></div>
-      <div class="two"><label class="fld">Mukim<input name="mukim" list="mukimList" required placeholder="cth: Serada"></label><label class="fld">No. lot<input name="lot" required placeholder="cth: Lot 1481"></label></div>
+      <div class="two"><label class="fld">Daerah<select name="daerah" id="eDae" required></select></label><label class="fld">Mukim<select name="mukim" id="eMuk" required></select></label></div>
+      <label class="fld hidden" id="eMukLainF">Nama mukim<input id="eMukLain" placeholder="Taip nama mukim"></label>
+      <label class="fld">No. lot<input name="lot" required placeholder="cth: Lot 1481"></label>
       <label class="fld">Koordinat<input name="koord" id="eKoord" placeholder="cth: 5.250111, 103.058471" inputmode="decimal">
         <span class="hint">Tampal koordinat atau pautan Google Maps, atau:</span>
         <span class="rng"><button class="btn sm" type="button" id="ePick"><svg class="i"><use href="#i-pin"/></svg>Pilih di peta</button><button class="btn sm" type="button" id="eGeo"><svg class="i"><use href="#i-locate"/></svg>Lokasi saya</button></span></label>
@@ -320,15 +321,11 @@ dialog.sheet::backdrop{background:#000a;backdrop-filter:blur(2px)}
       <label class="fld"><span id="eHargaLbl">Harga (RM)</span><input name="harga" type="number" inputmode="numeric" placeholder="cth: 100000"></label>
       <label class="fld">Nota<textarea name="nota" placeholder="cth: Bersempadan jalan di utara, ada geran individu."></textarea></label>
     </div>
-    <div class="grp"><h3>Ejen untuk lot ini</h3>
-      <div class="two"><label class="fld">Nama<input name="ejen" placeholder="cth: Taufik"></label><label class="fld">No. telefon<input name="telefon" type="tel" placeholder="019-706 1286"></label></div>
-    </div>
     <button class="btn danger hidden" type="button" id="eDel" style="width:100%">Padam lot ini</button>
   </div>
   <div class="sf"><button class="btn" type="button" data-close>Batal</button><button class="btn pri" type="submit" id="eSave">Simpan</button></div>
   </form>
 </dialog>
-<datalist id="mukimList"></datalist>
 
 <!-- Lagi / tetapan -->
 <dialog class="sheet" id="dlgMore" aria-labelledby="hMore">
@@ -345,10 +342,9 @@ dialog.sheet::backdrop{background:#000a;backdrop-filter:blur(2px)}
       <div class="row"><span id="installTxt">iPhone: tekan Kongsi, kemudian "Add to Home Screen". Android: menu ⋮, kemudian "Install app".</span>
         <button class="btn sm hidden" type="button" id="installBtn">Pasang</button></div>
     </div>
-    <div class="grp"><h3>Akses sunting (ejen sahaja)</h3>
+    <div class="grp"><h3>Akses sunting (pemilik sahaja)</h3>
       <p class="hint" style="margin:10px 0">Dengan kunci akses GitHub, anda boleh tambah dan sunting lot terus dari app ini. Kunci hanya disimpan dalam telefon ini.</p>
       <label class="fld">Kunci akses GitHub (token)<input id="sTok" type="password" autocomplete="off" placeholder="github_pat_…"></label>
-      <div class="two"><label class="fld">Nama anda<input id="sNama" placeholder="cth: Taufik"></label><label class="fld">No. telefon anda<input id="sTel" type="tel" placeholder="019-706 1286"></label></div>
       <details class="fld"><summary>Tetapan lanjut</summary>
         <div class="two" style="margin-top:8px"><label class="fld">Repo<input id="sRepo" placeholder="pemilik/repo"></label><label class="fld">Branch<input id="sBr" placeholder="main"></label></div></details>
       <div class="rng" style="padding:10px 0 14px"><button class="btn sm pri" type="button" id="sSave">Simpan &amp; uji</button><button class="btn sm danger" type="button" id="sOut">Buang akses</button></div>
@@ -366,10 +362,19 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- Rujukan ---------- */
-const NEGERI={
-  'Terengganu':['Besut','Setiu','Kuala Nerus','Kuala Terengganu','Marang','Hulu Terengganu','Dungun','Kemaman'],
-  'Kelantan':['Kota Bharu','Pasir Mas','Tumpat','Pasir Puteh','Bachok','Kuala Krai','Machang','Tanah Merah','Jeli','Gua Musang','Lojing']
+// Mukim ikut daerah (Terengganu). Mukim yang ada dalam data lot juga akan muncul walaupun tiada di sini.
+const MUKIM={
+  'Besut':['Bukit Kenak','Bukit Puteri','Hulu Besut','Jabi','Kampung Raja','Keluang','Kerandang','Kuala Besut','Kubang Bemban','Lubuk Kawah','Pasir Akar','Pelagat','Pengkalan Nangka','Tembila','Tenang'],
+  'Setiu':['Calok','Guntung','Hulu Nerus','Hulu Setiu','Merang','Pantai','Tasik'],
+  'Kuala Nerus':['Batu Rakit','Kuala Nerus','Pakoh','Pulau Redang'],
+  'Kuala Terengganu':['Atas Tol','Batu Buruk','Belara','Bukit Besar','Cabang Tiga','Cenering','Gelugur Kedai','Gelugur Raja','Kepung','Kuala Ibai','Kubang Pait','Losong','Manir','Paluh','Pengadang Buluh','Pulau-Pulau','Rengas','Serada','Tok Jamal'],
+  'Marang':['Alur Limbat','Bukit Payung','Jerung','Merchang','Pulau Kerengga','Rusila'],
+  'Hulu Terengganu':['Hulu Berang','Hulu Telemung','Hulu Terengganu','Jenagur','Kuala Berang','Kuala Telemung','Penghulu Diman','Tanggul','Tersat'],
+  'Dungun':['Abang','Besol','Hulu Paka','Jengai','Jerangau','Kuala Dungun','Kuala Paka','Kumpal','Pasir Raja','Rasau','Sura'],
+  'Kemaman':['Bandi','Banggul','Binjai','Cukai','Hulu Cukai','Hulu Jabur','Kemasik','Kerteh','Kijal','Pasir Semut','Tebak','Teluk Kalung']
 };
+const DAERAH=Object.keys(MUKIM);
+const mukimOf=d=>[...new Set([...(MUKIM[d]||[]),...lots.filter(l=>l.daerah===d).map(l=>l.mukim).filter(Boolean)])].sort((a,b)=>a.localeCompare(b));
 const JENIS=['Tanah lot','Pertanian','Lot banglo','Lot semi-D','Rumah teres','Rumah sewa','Projek perumahan'];
 const COL={'Belum terjual':'#30a14e','Tempahan':'#f0a000','Terjual':'#e5484d'};
 const KPS={ekar:43560,hektar:107639.1,m2:10.7639,kps:1};
@@ -379,7 +384,7 @@ const DEF_REPO='topikdg191/peta-tanah-taufik',DEF_BR='main',PATH='data/lots.json
 
 const kat=l=>l.kategori||(l.jenis==='Pertanian'?'Pertanian':'Bangunan');
 const waNo=t=>{let d=String(t||TEL_UTAMA).replace(/\D/g,'');if(d.startsWith('0'))d='6'+d;return d};
-const wa=l=>'https://wa.me/'+waNo(l.telefon)+'?text='+encodeURIComponent('Salam, saya berminat dengan '+l.lot+(l.mukim?', Mukim '+l.mukim:'')+(l.daerah?', '+l.daerah:'')+(l.negeri?', '+l.negeri:'')+'. Boleh dapatkan maklumat lanjut?');
+const wa=l=>'https://wa.me/'+waNo()+'?text='+encodeURIComponent('Salam, saya berminat dengan '+l.lot+(l.mukim?', Mukim '+l.mukim:'')+(l.daerah?', '+l.daerah:'')+'. Boleh dapatkan maklumat lanjut?');
 const rmN=n=>Math.round(n).toLocaleString('en-MY');
 const toKps=l=>(+l.luas||0)*(KPS[l.unit]||1);
 const luasTxt=l=>{if(!(+l.luas))return 'Keluasan belum diisi';const v=(+l.luas).toLocaleString('en-MY',{maximumFractionDigits:4});return l.unit==='kps'?v+' kps':v+' '+(UNIT[l.unit]||l.unit)+' · '+rmN(toKps(l))+' kps'};
@@ -415,32 +420,30 @@ let pickMarker=null,fitKey='';
 
 /* ---------- Penapis ---------- */
 function fillFilterSelects(){
-  const n=$('fNeg').value,d=$('fDae').value,m=$('fMuk').value;
-  const negs=[...new Set([...Object.keys(NEGERI),...lots.map(l=>l.negeri).filter(Boolean)])];
-  $('fNeg').innerHTML=opt(negs,'Semua negeri',n);
-  const daes=n?(NEGERI[n]||[...new Set(lots.filter(l=>l.negeri===n).map(l=>l.daerah))]):Object.values(NEGERI).flat();
-  $('fDae').innerHTML=opt(daes,'Semua',daes.includes(d)?d:'');
-  const muks=[...new Set(lots.filter(l=>(!n||l.negeri===n)&&(!$('fDae').value||l.daerah===$('fDae').value)).map(l=>l.mukim).filter(Boolean))].sort();
-  $('fMuk').innerHTML=opt(muks,'Semua mukim',muks.includes(m)?m:'');
+  const d=$('fDae').value,m=$('fMuk').value;
+  const daes=[...new Set([...DAERAH,...lots.map(l=>l.daerah).filter(Boolean)])];
+  $('fDae').innerHTML=opt(daes,'Semua daerah',d);
+  const cnt=x=>{const c=lots.filter(l=>l.mukim===x&&(!d||l.daerah===d)).length;return c?' ('+c+')':''};
+  const mo=(arr,dd)=>arr.map(a=>`<option value="${esc(a)}"${a===m?' selected':''}>${esc(a)}${cnt(a)}</option>`).join('');
+  $('fMuk').innerHTML='<option value="">Semua mukim</option>'+(d?mo(mukimOf(d)):daes.map(x=>`<optgroup label="${esc(x)}">${mo(mukimOf(x))}</optgroup>`).join(''));
   if(!$('fJen').options.length)$('fJen').innerHTML=opt(JENIS,'Semua');
-  $('mukimList').innerHTML=[...new Set(lots.map(l=>l.mukim).filter(Boolean))].sort().map(a=>`<option value="${esc(a)}">`).join('');
 }
 function filtered(useStatus=true){
   const q=$('q').value.trim().toLowerCase(),qn=q.replace(/^(lot|pt)\s*/,'');
-  const n=$('fNeg').value,d=$('fDae').value,m=$('fMuk').value,j=$('fJen').value,k=$('fKat').value;
+  const d=$('fDae').value,m=$('fMuk').value,j=$('fJen').value,k=$('fKat').value;
   const mn=parseFloat($('fMin').value),mx=parseFloat($('fMax').value),hargaOn=!isNaN(mn)||!isNaN(mx);
   const uf=KPS[$('fAUnit').value],amn=parseFloat($('fAMin').value)*uf,amx=parseFloat($('fAMax').value)*uf;
   return lots.filter(l=>(!useStatus||!status||l.status===status)
-    &&(!n||(l.negeri||'Terengganu')===n)&&(!d||l.daerah===d)&&(!m||l.mukim===m)&&(!j||l.jenis===j)&&(!k||kat(l)===k)
+    &&(!d||l.daerah===d)&&(!m||l.mukim===m)&&(!j||l.jenis===j)&&(!k||kat(l)===k)
     &&(!hargaOn||(l.jenis==='Rumah sewa')===(j==='Rumah sewa'))
     &&(isNaN(mn)||+l.harga>=mn)&&(isNaN(mx)||+l.harga<=mx)
     &&(isNaN(amn)||toKps(l)>=amn*0.9999)&&(isNaN(amx)||toKps(l)<=amx*1.0001)
     &&(!q||String(l.lot).toLowerCase().includes(qn)||[l.mukim,l.daerah,l.negeri,l.projek,l.jenis].some(v=>String(v||'').toLowerCase().includes(q))));
 }
-function activeFilters(){return ['fNeg','fDae','fMuk','fJen','fKat','fMin','fMax','fAMin','fAMax'].filter(i=>$(i).value).length}
+function activeFilters(){return ['fDae','fMuk','fJen','fKat','fMin','fMax','fAMin','fAMax'].filter(i=>$(i).value).length}
 
 /* ---------- Paparan ---------- */
-function popupHtml(l){const g=gmap(l);return `<b style="font-size:15px">${esc(l.lot)}</b>${l.projek?' · '+esc(l.projek):''}<br>${esc(l.jenis||'')} · ${esc(kat(l))}<br>Mukim ${esc(l.mukim||'-')}, ${esc(l.daerah||'-')}<br>${esc(luasTxt(l))}<br><b style="font-size:16px">${hargaTxt(l)}</b> · ${esc(l.status)}<br><a href="${wa(l)}" target="_blank" rel="noopener">WhatsApp ${esc(l.telefon||TEL_UTAMA)}</a>${g?` · <a href="${g}" target="_blank" rel="noopener">Google Maps</a>`:''}`}
+function popupHtml(l){const g=gmap(l);return `<b style="font-size:15px">${esc(l.lot)}</b>${l.projek?' · '+esc(l.projek):''}<br>${esc(l.jenis||'')} · ${esc(kat(l))}<br>Mukim ${esc(l.mukim||'-')}, ${esc(l.daerah||'-')}<br>${esc(luasTxt(l))}<br><b style="font-size:16px">${hargaTxt(l)}</b> · ${esc(l.status)}<br><a href="${wa(l)}" target="_blank" rel="noopener">WhatsApp ${TEL_UTAMA}</a>${g?` · <a href="${g}" target="_blank" rel="noopener">Google Maps</a>`:''}`}
 const hargaTxt=l=>+l.harga?'RM'+rmN(+l.harga)+(l.jenis==='Rumah sewa'?'/bulan':''):'Harga belum diisi';
 function gmap(l){return l.lat!=null&&l.lng!=null?'https://www.google.com/maps?q='+encodeURIComponent(l.lat+','+l.lng):null}
 
@@ -450,7 +453,6 @@ function render(){
   $('sOk').textContent=by('Belum terjual').length;$('sHold').textContent=by('Tempahan').length;$('sSold').textContent=by('Terjual').length;
   $('sVal').textContent=rmN(by('Belum terjual').concat(by('Tempahan')).filter(l=>l.jenis!=='Rumah sewa').reduce((t,l)=>t+(+l.harga||0),0));
   const af=activeFilters();$('fCount').textContent=af;$('fCount').classList.toggle('hidden',!af);
-  const negs=[...new Set(lots.map(l=>l.negeri||'Terengganu'))];$('subtitle').textContent=(negs.length?negs:Object.keys(NEGERI)).join(' · ');
 
   const psf=l=>toKps(l)&&+l.harga?l.harga/toKps(l):Infinity;
   const s=$('fSort').value,f={pa:(x,y)=>(+x.harga||0)-(+y.harga||0),pd:(x,y)=>(+y.harga||0)-(+x.harga||0),aa:(x,y)=>toKps(x)-toKps(y),ad:(x,y)=>toKps(y)-toKps(x),ua:(x,y)=>psf(x)-psf(y),n:(x,y)=>y._i-x._i}[s];
@@ -465,7 +467,6 @@ function render(){
       <div class="loc">Mukim ${esc(l.mukim||'-')}, ${esc(l.daerah||'-')}, ${esc(l.negeri||'Terengganu')}</div>
       <div class="price num">${+l.harga?'<small>RM</small> '+rmN(+l.harga)+(l.jenis==='Rumah sewa'?' <small>/bulan</small>':''):'<small>Harga belum diisi</small>'}</div>
       <div class="meta num">${esc(luasTxt(l))}${u!==Infinity&&l.jenis!=='Rumah sewa'?' · RM'+u.toFixed(2)+'/kps':''}</div>
-      ${l.ejen?`<div class="meta">Ejen: ${esc(l.ejen)}</div>`:''}
       ${l.nota?`<div class="nota">${esc(l.nota)}</div>`:''}
       <div class="acts">
         <a class="wa" href="${wa(l)}" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>WhatsApp</a>
@@ -486,9 +487,8 @@ function render(){
 /* ---------- Acara ---------- */
 ['q','fMin','fMax','fAMin','fAMax'].forEach(i=>$(i).addEventListener('input',render));
 ['fMuk','fJen','fKat','fSort','fAUnit'].forEach(i=>$(i).addEventListener('change',render));
-$('fNeg').addEventListener('change',()=>{$('fDae').value='';$('fMuk').value='';render()});
 $('fDae').addEventListener('change',()=>{$('fMuk').value='';render()});
-$('clearF').addEventListener('click',()=>{['fNeg','fDae','fMuk','fJen','fKat','fMin','fMax','fAMin','fAMax'].forEach(i=>$(i).value='');render()});
+$('clearF').addEventListener('click',()=>{['fDae','fMuk','fJen','fKat','fMin','fMax','fAMin','fAMax'].forEach(i=>$(i).value='');render()});
 $('stChips').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;status=b.dataset.s;
   document.querySelectorAll('#stChips [data-s]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.s===status));render()});
 $('list').addEventListener('click',e=>{
@@ -509,8 +509,8 @@ addEventListener('scroll',()=>{let cur='top';secs.forEach(s=>{const el=$(s);if(s
   document.querySelectorAll('.nav [data-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.go===cur))},{passive:true});
 
 /* ---------- Akses sunting (GitHub) ---------- */
-function cfg(){return {tok:localStorage.getItem('gh_tok')||'',repo:localStorage.getItem('gh_repo')||DEF_REPO,br:localStorage.getItem('gh_br')||DEF_BR,nama:localStorage.getItem('ejen_nama')||'',tel:localStorage.getItem('ejen_tel')||''}}
-function loadCfgForm(){const c=cfg();$('sTok').value=c.tok;$('sRepo').value=c.repo;$('sBr').value=c.br;$('sNama').value=c.nama;$('sTel').value=c.tel;
+function cfg(){return {tok:localStorage.getItem('gh_tok')||'',repo:localStorage.getItem('gh_repo')||DEF_REPO,br:localStorage.getItem('gh_br')||DEF_BR}}
+function loadCfgForm(){const c=cfg();$('sTok').value=c.tok;$('sRepo').value=c.repo;$('sBr').value=c.br;
   $('sStat').textContent=c.tok?'Akses sunting aktif dalam telefon ini.':'';$('sOut').classList.toggle('hidden',!c.tok)}
 function applyEditMode(){const on=!!cfg().tok;$('navAdd').classList.toggle('hidden',!on);$('qAdd').classList.toggle('hidden',!on);$('qInstall').classList.toggle('hidden',on);render()}
 const b64e=s=>{const b=new TextEncoder().encode(s);let o='';for(let i=0;i<b.length;i+=0x8000)o+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(o)};
@@ -531,7 +531,6 @@ async function ghSave(mutate,msg){
 const ghErr=e=>e.status===401?'Kunci akses tidak sah atau sudah tamat.':e.status===403?'Kunci akses tiada kebenaran menulis ke repo ini.':e.status===404?'Repo, branch atau fail data tidak dijumpai.':'Gagal: '+e.message;
 $('sSave').addEventListener('click',async()=>{
   const tok=$('sTok').value.trim();
-  localStorage.setItem('ejen_nama',$('sNama').value.trim());localStorage.setItem('ejen_tel',$('sTel').value.trim());
   localStorage.setItem('gh_repo',$('sRepo').value.trim()||DEF_REPO);localStorage.setItem('gh_br',$('sBr').value.trim()||DEF_BR);
   if(!tok){$('sStat').textContent='Masukkan kunci akses dahulu.';return}
   localStorage.setItem('gh_tok',tok);$('sStat').textContent='Menguji…';
@@ -546,18 +545,22 @@ $('sOut').addEventListener('click',()=>{localStorage.removeItem('gh_tok');loadCf
 /* ---------- Borang lot ---------- */
 let editing=null;
 const F=()=>$('lotForm').elements;
-function fillEDae(cur){const n=$('eNeg').value;$('eDae').innerHTML=opt(NEGERI[n]||[],'Pilih…',cur)}
-$('eNeg').addEventListener('change',()=>fillEDae(''));
+const LAIN='__lain';
+function fillEMuk(cur){const d=$('eDae').value,list=d?mukimOf(d):[];
+  if(cur&&d&&!list.includes(cur))list.push(cur);
+  $('eMuk').innerHTML=`<option value="">${d?'Pilih mukim…':'Pilih daerah dahulu'}</option>`+list.map(a=>`<option${a===cur?' selected':''}>${esc(a)}</option>`).join('')+(d?`<option value="${LAIN}">Lain-lain (taip sendiri)…</option>`:'');
+  $('eMuk').disabled=!d;$('eMukLainF').classList.add('hidden');$('eMukLain').value=''}
+$('eDae').addEventListener('change',()=>fillEMuk(''));
+$('eMuk').addEventListener('change',()=>{const o=$('eMuk').value===LAIN;$('eMukLainF').classList.toggle('hidden',!o);$('eMukLain').required=o;if(o)$('eMukLain').focus()});
 $('eJen').addEventListener('change',()=>{$('eHargaLbl').textContent=$('eJen').value==='Rumah sewa'?'Sewa sebulan (RM)':'Harga (RM)'});
 function openLot(l){
   editing=l||null;const f=F(),c=cfg();
   $('hLot').textContent=l?'Sunting '+l.lot:'Tambah lot';$('eDel').classList.toggle('hidden',!l);
-  $('eNeg').innerHTML=opt(Object.keys(NEGERI),null,l?.negeri||$('fNeg').value||'Terengganu');fillEDae(l?.daerah||$('fDae').value);
+  $('eDae').innerHTML=opt(DAERAH,'Pilih daerah…',l?.daerah||$('fDae').value);fillEMuk(l?.mukim||$('fMuk').value);
   $('eJen').innerHTML=opt(JENIS,'Pilih…',l?.jenis||'');
-  f.mukim.value=l?.mukim||'';f.lot.value=l?.lot||'';f.projek.value=l?.projek||'';f.status.value=l?.status||'Belum terjual';
+  f.lot.value=l?.lot||'';f.projek.value=l?.projek||'';f.status.value=l?.status||'Belum terjual';
   f.luas.value=l?.luas??'';f.unit.value=l?.unit||'ekar';f.harga.value=l?.harga||'';f.nota.value=l?.nota||'';
   f.koord.value=l&&l.lat!=null?l.lat+', '+l.lng:'';
-  f.ejen.value=l?(l.ejen||''):c.nama;f.telefon.value=l?(l.telefon||''):c.tel;
   $('eJen').dispatchEvent(new Event('change'));setPick(null);
   $('dlgLot').showModal();
 }
@@ -579,14 +582,15 @@ const slug=s=>String(s).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,''
 $('lotForm').addEventListener('submit',async e=>{
   e.preventDefault();const f=F(),k=parseKoord(f.koord.value);
   if(f.koord.value.trim()&&!k)return toast('Koordinat tidak difahami. Contoh: 5.250111, 103.058471');
-  const rec={negeri:f.negeri.value,daerah:f.daerah.value,mukim:f.mukim.value.trim(),lot:f.lot.value.trim(),jenis:f.jenis.value,projek:f.projek.value.trim(),status:f.status.value,
-    luas:f.luas.value===''?0:+f.luas.value,unit:f.unit.value,harga:f.harga.value===''?0:+f.harga.value,lat:k?k[0]:null,lng:k?k[1]:null,nota:f.nota.value.trim(),ejen:f.ejen.value.trim(),telefon:f.telefon.value.trim()};
+  const muk=$('eMuk').value===LAIN?$('eMukLain').value.trim():$('eMuk').value;
+  const rec={negeri:'Terengganu',daerah:f.daerah.value,mukim:muk,lot:f.lot.value.trim(),jenis:f.jenis.value,projek:f.projek.value.trim(),status:f.status.value,
+    luas:f.luas.value===''?0:+f.luas.value,unit:f.unit.value,harga:f.harga.value===''?0:+f.harga.value,lat:k?k[0]:null,lng:k?k[1]:null,nota:f.nota.value.trim()};
   if(/^\d/.test(rec.lot))rec.lot='Lot '+rec.lot;
   const id=editing?editing.id:slug(rec.lot+rec.mukim)+'-'+Date.now().toString(36);
   $('eSave').disabled=true;$('eSave').textContent='Menyimpan…';
   try{
     const next=await ghSave(arr=>{const i=arr.findIndex(x=>x.id===id);if(i>=0){arr[i]={...arr[i],...rec};}else arr.push({id,...rec});return arr},
-      (editing?'Kemas kini ':'Tambah ')+rec.lot+', '+rec.mukim+(rec.ejen?' ('+rec.ejen+')':''));
+      (editing?'Kemas kini ':'Tambah ')+rec.lot+', '+rec.mukim);
     setLots(next);setPick(null);$('dlgLot').close();toast(editing?'Lot dikemas kini':'Lot ditambah. Laman awam dikemas kini dalam ~1 minit.',3500);
   }catch(err){toast(ghErr(err),4000)}
   finally{$('eSave').disabled=false;$('eSave').textContent='Simpan'}
