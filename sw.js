@@ -1,6 +1,6 @@
 // Simpan salinan halaman supaya app dibuka pantas dan masih nampak senarai lot bila tiada internet.
 // Data lot sentiasa cuba diambil dari internet dahulu, jadi kemas kini terus kelihatan.
-const CACHE = 'peta-lot-v1';
+const CACHE = 'peta-lot-v2';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/apple-touch-icon.png',
   'vendor/leaflet/leaflet.css', 'vendor/leaflet/leaflet.js', 'data/lots.json'];
 
