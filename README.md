@@ -50,5 +50,4 @@ dan `apple-mobile-web-app-title` dalam `index.html`. Ikon ada dalam folder `icon
 
 ## App Ukur Kadaster
 
-Folder `ukur/` mengandungi app berasingan untuk kerja ukur kadaster (buku kerja luar, tutupan, pelan, DXF dan laporan).
-Buka `/ukur/` pada laman yang sama. Butiran dalam `ukur/README.md`.
+App Ukur Kadaster telah berpindah ke repo private dan kini memerlukan langganan. Folder `ukur/` hanya mengandungi halaman pindah.
