@@ -1,0 +1,2032 @@
+                            Rujukan Kami: JUPEM 18/7/2.148 Jld. 3 ( 22 )
+                            Tarikh: 5 Jun 2009
+
+
+
+
+Semua Pengarah Ukur dan Pemetaan Negeri
+
+
+
+        PEKELILING KETUA PENGARAH UKUR DAN PEMETAAN
+                     BILANGAN 3 TAHUN 2009
+
+
+     GARIS PANDUAN MENGENAI PENUKARAN KOORDINAT,
+         TRANSFORMASI DATUM DAN UNJURAN PETA
+            UNTUK TUJUAN UKUR DAN PEMETAAN
+
+
+
+1.    TUJUAN
+
+      Pekeliling ini bertujuan untuk memberikan garis panduan mengenai
+      kaedah-kaedah penukaran koordinat, transformasi datum dan unjuran
+      peta bagi kegunaan kerja-kerja ukur dan pemetaan.
+
+
+2.    LATAR BELAKANG
+
+
+      2.1   Jabatan      Ukur    dan       Pemetaan      Malaysia     (JUPEM)
+            bertanggungjawab melaksanakan kerja-kerja ukur hakmilik tanah
+            dan pemetaan asas. Dalam memenuhi tanggungjawab tersebut,
+            JUPEM telah menyediakan produk dan perkhidmatan yang
+            berasaskan    koordinat    bagi   memenuhi    keperluan   semasa
+            pelanggan.
+
+      2.2   Mutakhir ini teknologi satelit Global Navigation Satellite System
+            (GNSS) semakin giat digunakan di dalam melaksanakan kerja-
+            kerja ukur dan pemetaan bagi mendapatkan koordinat dengan
+            cepat dan tepat di Malaysia.
+
+
+
+                                       1
+     2.3   Bagaimanapun,     kaedah      penentududukan     dan   penentuan
+           koordinat berasaskan teknologi satelit GNSS telah menggunakan
+           datum geodetik yang berlainan daripada datum-datum geodetik
+           yang sedia ada di Malaysia. Ketidakharmonian di antara
+           koordinat yang berpunca daripada perbezaan datum geodetik ini,
+           jika sekiranya tidak diuruskan dengan baik, boleh menimbulkan
+           kesilapan di dalam kerja-kerja pengukuran serta produk ukur dan
+           pemetaan.
+
+     2.4   Oleh itu, maklumat mengenai kaedah penukaran koordinat,
+           transformasi datum dan unjuran peta yang sedia ada wajar
+           dikemaskini dan didokumentasikan supaya ianya sentiasa
+           relevan dengan kehendak dan tuntutan semasa serta dapat
+           dijadikan panduan dan rujukan kepada para pengguna dalam
+           menguruskan     kerja-kerja   yang   mempunyai    kaitan   dengan
+           koordinat. Sehubungan dengan itu, Pekeliling ini diharapkan akan
+           dapat membantu pengguna-pengguna produk-produk pemetaan,
+           kadaster, utiliti dan sebagainya untuk memahami kaedah-kaedah
+           tersebut dan seterusnya dapat menggunakannya dengan cara
+           yang betul di dalam urusan kerja mereka, terutamanya di dalam
+           era penggunaan teknologi GNSS yang semakin meluas di
+           Malaysia.
+
+
+3.   PERKEMBANGAN PEMBANGUNAN INFRASTRUKTUR GEODETIK
+     DI MALAYSIA
+
+     3.1   Sejak penubuhan Jabatan Ukur dan Pemetaan Malaysia
+           (JUPEM) lebih daripada 120 tahun yang lalu, datum rujukan
+           geodetik yang digunapakai untuk kegunaan ukur dan pemetaan
+           telah mengalami pelbagai perubahan. Dalam hal ini, sebelum
+           tahun 1990an, Datum Kertau telah pun menjadi tulang belakang
+           kepada Malayan Revised Triangulation 1968 (MRT68) di
+           Semenanjung Malaysia, manakala bagi Sabah, Sarawak dan
+
+
+
+
+                                     2
+      Labuan pula, Borneo Triangulation 1968 (BT68) merujuk kepada
+      Datum Timbalai sebagai asasnya.
+
+3.2   Dengan perkembangan teknologi GNSS yang meluas sekitar
+      tahun 1980-an, JUPEM telah membangunkan rangkaian kawalan
+      ukur geodetik yang baru dengan menggunakan teknologi tersebut
+      untuk menentukan koordinat bagi stesen-stesen kawalan. Bagi
+      Semenanjung Malaysia, rangkaian ini telah ditubuhkan dalam
+      tahun 1994 dan dikenali sebagai Peninsular Malaysia Geodetic
+      Scientific Network 1994 (PMGSN94). Manakala di Sabah,
+      Sarawak dan Labuan pula, rangkaian kawalan ukur geodetiknya
+      adalah   East   Malaysia       Geodetic   Scientific   Network   1997
+      (EMGSN97), yang ditubuhkan pada tahun 1997.
+
+3.3   Antara tahun 1998 dan 2001 pula, JUPEM telah membangunkan
+      rangkaian Malaysia Active GPS System (MASS) dan ini telah
+      diikuti dengan Malaysia Real-Time Kinematic GNSS Network
+      (MyRTKnet) antara tahun 2002 dan 2008. Dalam pada itu, pada
+      26 Ogos 2003, JUPEM telah melancarkan Geocentric Datum of
+      Malaysia (GDM2000), iaitu datum rujukan geodetik baru yang
+      seragam bagi kerja-kerja ukur dan pemetaan di Malaysia.
+
+3.4   Bagaimanapun, sistem rujukan GDM2000 telah mengalami
+      anjakan yang signifikan, lanjutan daripada berlakunya beberapa
+      siri gempabumi besar di Indonesia, terutamanya pada tahun 2004
+      dan 2005. Oleh hal yang demikian, datum ini telah disemak dan
+      dihitung semula bagi menghasilkan GDM2000 (2009).
+
+3.5   Maklumat lebih lanjut mengenai sistem rujukan koordinat
+      terkandung di dalam Pekeliling Ketua Pengarah Ukur dan
+      Pemetaan Malaysia bilangan 1/2009 bertarikh 25 Mei 2009
+      bertajuk ‘Garis Panduan Mengenai Sistem Rujukan Koordinat Di
+      dalam Penggunaan Global Navigation Satellite System (GNSS)
+      Bagi Tujuan Ukur dan Pemetaan’. Ia menyenaraikan semua jenis
+
+
+
+                                 3
+           sistem rujukan koordinat yang telah dibangunkan oleh JUPEM di
+           Malaysia    disamping    memberi     maklumat-maklumat          teknikal
+           mengenai sistem tersebut dan datum geodetik.
+
+
+4.   GARIS PANDUAN PENUKARAN KOORDINAT, TRANSFORMASI
+     DATUM DAN UNJURAN PETA UNTUK TUJUAN UKUR DAN
+     PEMETAAN
+
+
+     Penerangan lebih lanjut tentang amalan penggunaan penukaran
+     koordinat, transfomasi datum dan unjuran peta terkandung di dalam
+     dokumen Technical Guide to the Coordinate Conversion, Datum
+     Transformation and Map Projection seperti di Lampiran ‘A’ yang
+     disertakan. Intisari garis panduan tersebut adalah seperti berikut:
+
+
+     Perenggan               Perkara
+
+          1.   INTRODUCTION
+
+          2.   COORDINATE CONVERSION
+               2.1    GEOGRAPHICAL AND CARTESIAN COORDINATES
+               2.2    CONVERSION BETWEEN GEOGRAPHICAL
+                      COORDINATES AND CARTESIAN COORDINATES
+               2.3    TEST EXAMPLE
+
+          3.   DATUM TRANSFORMATION
+               3.2    INTRODUCTION
+               3.2    BURSA-WOLF DATUM TRANSFORMATION FORMULAE
+               3.3    MULTIPLE REGRESSION MODEL
+               3.4    TEST EXAMPLES
+
+          4.   MAP PROJECTION
+               4.1    RECTIFIED SKEW ORTHOMORPHIC PROJECTION (RSO)
+               4.2    CASSINI-SOLDNER PROJECTION
+               4.3    POLYNOMIAL FUNCTION
+
+
+
+
+                                       4
+                4.4     RE-DEFINITION OF STATE ORIGINS IN GDM2000 AND
+                        GDM2000 (2009)
+                4.5     TEST EXAMPLES
+
+           5.   CONCLUSION
+
+
+
+
+5.    TARIKH BERKUATKUASA
+
+
+      Pekeliling ini adalah berkuatkuasa mulai tarikh ianya dikeluarkan.
+
+Sekian, terima kasih.
+
+
+“BERKHIDMAT UNTUK NEGARA”
+
+
+
+
+( DATUK HAMID BIN ALI )
+Ketua Pengarah Ukur dan Pemetaan
+Malaysia
+
+
+
+Salinan kepada:
+
+Timbalan Ketua Pengarah Ukur dan Pemetaan
+
+Pengarah Ukur Bahagian (Pemetaan)
+
+Pengarah Ukur Bahagian (Kadaster)
+
+Pengarah
+Bahagian Geospatial Pertahanan
+
+Setiausaha Bahagian (Tanah, Ukur dan Pemetaan)
+Kementerian Sumber Asli dan Alam Sekitar
+
+Pengarah
+Institut Tanah dan Ukur Negara (INSTUN)
+Kementerian Sumber Asli dan Alam Sekitar
+
+
+
+
+                                      5
+Pengarah
+Pusat Infrastuktur Data Geospatial Negara (MaCGDI)
+Kementerian Sumber Asli dan Alam Sekitar
+
+Ketua Penolong Pengarah
+Unit Ukur Tanah, Cawangan Pengkalan Udara dan Maritim
+Ibu Pejabat Jabatan Kerja Raya Malaysia
+
+Penolong Pengarah
+Unit Ukur Tanah, Bahagian Kejuruteraan Awam
+Ibu Pejabat Jabatan Perumahan Negara
+
+Setiausaha
+Lembaga Jurukur Tanah Semenanjung Malaysia
+
+Setiausaha
+Lembaga Jurukur Tanah Sabah
+
+Setiausaha
+Lembaga Jurukur Tanah Sarawak
+
+
+
+
+                                    6
+                            Lampiran ‘A’
+
+
+
+
+    Technical Guide
+         to the
+ Coordinate Conversion,
+Datum Transformation and
+     Map Projection
+
+
+
+
+JABATAN UKUR DAN PEMETAAN MALAYSIA
+               2009
+TABLE OF CONTENTS
+
+
+
+1. INTRODUCTION                                                        1
+
+2. COORDINATE CONVERSION                                               5
+
+  2.1   Geographical and Cartesian Coordinates                         5
+
+  2.2   Conversion between Geographical Coordinates and Cartesian
+
+        Coordinates                                                    5
+
+  2.3   Test Example                                                   8
+
+3. DATUM TRANSFORMATION                                                9
+
+  3.1   Introduction                                                   9
+
+  3.2   Bursa-Wolf Datum Transformation Formulae                      10
+
+  3.3   Multiple Regression Model                                     12
+
+  3.4   Test Examples                                                 15
+
+4. MAP PROJECTION                                                     20
+
+  4.1   Introduction                                                  20
+
+  4.2   Rectified Skew Orthomorphic Projection (RSO)                  20
+
+  4.3   Cassini-Soldner Map Projection                                30
+
+  4.4   Polynomial Function                                           33
+
+  4.5   Redefinition of State Origins in GDM2000 and GDM2000 (2009)   34
+
+  4.6   Test Examples                                                 35
+
+5. CONCLUSION                                                         39
+
+REFERENCES
+
+
+
+
+                                    i
+1. INTRODUCTION
+
+
+
+      1.1 The Department of Survey and Mapping Malaysia (JUPEM) defines
+          and maintains the Coordinate Reference System (CRS) and the
+          Vertical Reference System (VRS) for the whole country. It establishes
+          and manages these geodetic infrastructures for the purpose of
+          cadastral survey, mapping, engineering and scientific research. The
+          coordinate reference systems that have been introduced and used
+          since the late 1800s in Malaysia are listed in Table 1.
+
+
+Table 1: Coordinate Reference Systems in Malaysia
+
+                              Coordinate Reference System
+No.
+                  Coordinate System                          Geodetic Datum
+                                                          KERTAU
+1.     Malayan Revised Triangulation 1968 (MRT68)
+                                                     Ellipsoid: Modified Everest
+                                                          TIMBALAI
+2.     Borneo Triangulation 1968 (BT68)
+                                                     Ellipsoid: Modified Everest
+                                                          WGS84
+       Peninsular Malaysia Geodetic Scientific       Ellipsoid: WGS84
+3.
+       Network 1994 (PMGSN94)                        Reference Frame: WGS84
+                                                     Epoch: 1987.0
+                                                          WGS84
+       East Malaysia Geodetic Scientific Network     Ellipsoid: WGS84
+4.
+       1997 (EMGSN97)                                Reference Frame: WGS84 (G783)
+                                                     Epoch: 1997.0
+                                                          GDM2000
+                                                     Ellipsoid: GRS80
+5.     Malaysia Active GPS System (MASS)
+                                                     Reference Frame: ITRF2000
+                                                     Epoch: 2000.0
+                                                          GDM2000
+                                                     Ellipsoid: GRS80
+                                                     Reference Frame: ITRF2000
+       Malaysia Primary Geodetic Network 2000        Epoch: 2000.0
+ 6.
+       (MPGN2000)                                         GDM2000 (2009)
+                                                     Ellipsoid: GRS80
+                                                     Reference Frame: ITRF2000
+                                                     Epoch: 2000.0
+
+
+
+
+                                           1
+Table 1:     (continued)
+
+
+                                  Coordinate Reference System
+No.
+                    Coordinate System                     Geodetic Datum
+                                                         GDM2000
+                                                    Ellipsoid: GRS80
+                                                    Reference Frame: ITRF2000
+       Malaysia Real-Time Kinematic GNSS            Epoch: 2000.0
+7.     Network
+       (MyRTKnet)                                        GDM2000 (2009)
+                                                    Ellipsoid: GRS80
+                                                    Reference Frame: ITRF2000
+                                                    Epoch: 2000.0
+
+
+
+
+     1.2 Figure 1 represents a schematic diagram to assist users in navigating
+           between the different types of coordinates. All Coordinate Reference
+           Systems (CRS) available in Malaysia are shown; some are on the
+           same geodetic datum and others, on different ones. Coordinate
+           conversions which do not involve a change of datum are shown as
+           dashed lines. Datum transformations, on the other hand, involve a
+           change of datum and are shown as thick solid lines and map projection
+           as thin solid lines.
+
+
+     1.3 This technical guide is produced to assist users in understanding the
+           concept and procedures involved in the process of coordinate
+           conversion, datum transformation and map projection as practiced in
+           Malaysia.
+
+
+
+
+                                           2
+                        GRS80 Ellipsoid                                   WGS84                       Modified Everest Ellipsoid
+                                                                          Ellipsoid
+
+                                                                          PMGSN94/
+ GDM2000 (2009)                                 GDM2000                                        MRT68/BT68
+                          Geocentric                                      EMGSN97
+                           CASSINI                                                                                             CASSINI
+
+            h              N E                        h                      h                    h                     N E
+
+
+
+
+                            BOX 5
+         BOX 1                                       BOX 1                    BOX 1                  BOX 1                     BOX 4
+
+                            BOX 6
+
+
+
+      X Y Z                  N E                  X Y Z                    X Y Z                 X Y Z                          N E
+
+                          Geocentric                                                                                        MRSO/BRSO
+                         MRSO/BRSO
+
+
+                                                              BOX 2                    BOX 2
+                        BOX 7                                                                                       BOX 3
+
+                                                                           BOX 2
+
+
+
+Figure 1: Relationship between various coordinate reference system                                            Coordinate conversion
+
+                                                                                                              Datum transformation
+
+                                                                                                              Map projection
+                                                                      3
+Notes to Figure 1:
+
+    Box 1: Coordinate conversion between geographical coordinate and
+           cartesian coordinate
+
+    Box 2: Transformation between various datums using Bursa-Wolf
+           formulae
+
+    Box 3: Map projection of MRT68 / BT68 geographical coordinate to
+           Rectified Skew Orthomorphic (RSO) plane coordinates
+
+    Box 4: Coordinate transformation from RSO to Cassini using polynomial
+           function
+
+    Box 5: Map projection of GDM2000 geographical          coordinate   to
+           Geocentric Cassini plane coordinates
+
+    Box 6: Map projection of GDM2000 geographical          coordinate   to
+           Geocentric RSO plane coordinates
+
+    Box 7: Datum transformation from GDM2000 to GDM2000 (2009) using
+           multiple regression model
+
+
+
+
+                                   4
+2. COORDINATE CONVERSION
+
+
+  2.1   Geographical and Cartesian Coordinates
+
+
+  2.1.1 Three-dimensional geographical coordinates can be defined with
+        respect to an ellipsoid as follows:
+           Latitude:      the angle north or south from the equatorial plane
+           Longitude:     the angle east or west from the prime meridian
+           Height:        the distance above the surface of the ellipsoid.
+
+
+  2.1.2 A set of cartesian coordinates is defined with the three axes at the
+        origin at the center of the ellipsoid, such that:
+           Z-axis:        is aligned with the minor (or polar) axis of the
+                          ellipsoid
+           X-axis:        is in the equatorial plane and aligned with the prime
+                          meridian
+           Y-axis:        forms a right-handed system
+
+
+  2.1.3 In this regard, positions in geographical coordinates of latitude,
+        longitude and height (, , h) can be converted into cartesian
+        coordinates (X, Y, Z) and vice-versa.
+
+            Geographical Coordinates                Cartesian Coordinates
+          Latitude, Longitude and Height
+                                                            X Y Z
+                      (, , h)
+
+
+
+
+  2.2   Conversion between Geographical Coordinates and Cartesian
+        Coordinates
+
+
+  2.2.1 The conversion of three-dimensional coordinates from geographical
+        to cartesian or vice versa can be carried out through the knowledge
+        of the parameters of an adopted reference ellipsoid (Figure 2). The
+
+
+
+
+                                       5
+   forward conversion from geodetic coordinates (  ,  , h ) to cartesian
+   coordinate ( X , Y , Z ) is as follows:
+
+
+                                       Z
+                                                       P
+
+
+
+                                                   h
+
+
+
+
+                                   b       N
+
+
+
+                                                           Y
+                                                   
+                        a              
+
+
+
+
+   X
+
+
+
+
+Figure 2: Geographical and cartesian coordinates
+
+
+
+X  ( N  h) cos  cos 
+Y  ( N  h) cos  sin 
+
+      b2      
+Z   2 N  h sin
+     a        
+
+where the prime vertical radius of curvature (N) is:
+
+                 a2
+N                                 1
+                   2        2
+        (a cos   b sin
+          2
+                                ) 2
+
+
+
+with:
+
+
+
+                                               6
+   a         : the semi-major axis of the reference ellipsoid;
+   b         : the semi-minor axis of the reference ellipsoid;
+
+
+2.2.2 The non-iterative reverse conversion from cartesian coordinates
+       ( X , Y , Z ) to geodetic coordinates (  ,  , h ) is as follows:
+
+               Z   2b sin 3 u 
+     arctan        2      3 
+               P  e a cos u 
+
+                  Y 
+     arctan       
+                  X 
+
+   h  P cos   Z sin   a 1  e 2 sin 2 
+
+
+   with:
+
+               aZ 
+   u  arctan  
+               bP 
+
+   P       X2 Y2
+
+            e2
+   
+          1 e2
+           a2  b2
+   e2 
+             a2
+
+
+   where,
+   u         : the parametric latitude;
+   e         : the first eccentricity of the reference ellipsoid;
+            : the second eccentricity of the reference ellipsoid.
+
+
+
+
+                                          7
+2.3   Test Example
+
+
+                Geographical Coordinate
+
+             Latitude = N 06 27' 00.56909"
+             Longitude = E 100 16' 47.05076"
+             Ellipsoidal Height (h) = 18.078 m
+
+
+
+
+                                            Coordinate Conversion
+                          BOX 1             using GRS80 Ellipsoid
+
+
+
+
+            3D-Cartesian Coordinate (ECEF)
+
+                X-Axis   = -1131051.654 m
+                Y-Axis   = 6236311.800 m
+                Z-Axis   = 711748.112 m
+
+
+
+
+                                   8
+3. DATUM TRANSFORMATION
+
+
+  3.1   Introduction
+
+  3.1.1 Datum transformation is a computational process of converting a
+        position given in one coordinate reference system into the
+        corresponding position in another coordinate reference system. It
+        requires and uses the parameters of the transformation and the
+        ellipsoids associated with the source and target coordinate reference
+        systems. For example, the source can be coordinate reference
+        system 1 and the target can be coordinate reference system 2:
+
+
+
+  No. Coordinate Reference System 1         Coordinate Reference System 2
+
+                                            Geocentric Datum of Malaysia
+                                            GDM2000 (2009)
+                                            Peninsular Malaysia Geodetic
+                                            Scientific Network 1994
+                                            (PMGSN94)
+                                            East Malaysia Geodetic Scientific
+        Geocentric Datum of Malaysia        Network 1997
+   1                                        (EMGSN97)
+        (GDM2000)
+                                            Malayan Revised Triangulation 1968
+                                            (MRT68)
+                                            Borneo Triangulation 1968 (BT68)
+                                            (Sabah)
+                                            Borneo Triangulation 1968 (BT68)
+                                            (Sarawak)
+        Peninsular Malaysia Geodetic
+                                            Malayan Revised Triangulation
+   2    Scientific Network 1994
+                                            1968 (MRT68)
+        (PMGSN94)
+                                            Borneo Triangulation 1968 (BT68)
+        East Malaysia Geodetic Scientific   (Sabah)
+   3    Network 1997
+        (EMGSN97)                           Borneo Triangulation 1968 (BT68)
+                                            (Sarawak)
+
+
+
+
+                                       9
+3.1.2 The      transformation    parameter     values     associated     with    the
+      transformation can be determined empirically from a measurement or
+      a calculation process. The parameters are computed based on
+      coordinates of control stations which are common to different
+      datums. They are generated through least square analysis using
+      various models accepted by the global geodetic community.
+
+
+3.1.3 Datum transformation can be accomplished by many different
+      methods. A simple three parameter conversion can be accomplished
+      by conversion through Earth-Centred Earth Fixed (ECEF) cartesian
+      coordinates from one reference datum to another by three origin
+      offsets that approximate differences in rotation, translation and scale.
+      A complete datum conversion is usually based on seven parameter
+      transformations, which include three translation parameters, three
+      rotation parameters and a scale.
+
+
+3.2   Bursa-Wolf Datum Transformation Formulae
+
+
+3.2.1 Bursa-Wolf formulae is a seven-parameter model for transforming
+      three-dimensional cartesian coordinates between two datums (see
+      Figure 3). This transformation model is more suitable for satellite
+      datums on a global scale (Krakwisky and Thomson, 1974). The
+      transformation involves three geocentric datum shift parameters
+      ( X , Y , Z ), three rotation elements ( R X , RY , R Z ) and a scale factor
+      ( 1  L ).
+
+
+3.2.2 The model in its matrix-vector form could be written as ( Burford
+      1985):
+
+
+
+       X WGS 84  X  1  L        RZ    RY   X MRT 
+                                                       
+        YWGS 84       Y
+                            R Z 1  L  R X    Y MRT  
+       Z WGS 84   Z   RY    R X 1  L   Z MRT 
+                                                    
+
+
+
+                                      10
+Figure 5: Bursa-Wolf 3-D model transformation
+
+
+
+
+  where;
+
+
+   X WGS 84 , YWGS 84 , Z WGS 84 :   are the global datum (WGS84) cartesian
+                                     coordinates;
+   X MRT , YMRT , Z MRT :            are   the   local   datum   (MRT)   cartesian
+                                     coordinates.
+
+
+  In order to convert the cartesian coordinates of XYZ to the
+  geographical coordinates of   h, ellipsoid properties for the
+  respective datum as listed in Table 2 below are used:
+
+
+
+
+                                           11
+Table 2: Ellipsoid Properties
+
+                                             semi-major axis, a   flattening, f
+ No.                 Ellipsoid
+                                                   (m)                 (m)
+         Geodetic Reference System
+  1                                               6378137.000     298.2572221
+         1980 (GRS80)
+
+         World Geodetic System 1984
+  2                                               6378137.000     298.2572236
+         (WGS84)
+
+         Modified Everest (Peninsular
+  3                                               6377304.063       300.8017
+         Malaysia)
+
+         Modified Everest        (East
+  4                                               6377298.556       300.8017
+         Malaysia)
+
+
+
+
+   3.3      Multiple Regression Model
+
+
+            (i)      Displacement Computation
+
+
+            The computation and modelling of differences in the coordinate
+            between the two systems, i.e. GDM2000 and GDM2000 (2009) were
+            carried out using their respective geographical coordinates in the
+            format of (,  and h). These differences are then converted to the
+            local geodetic horizon to avoid mathematical errors for some very
+            small values. The conversion from geographical system to local
+            geodetic system used the following factor, i.e. 1”= 30 meter.
+
+
+            The differences in the three components are computed separately by
+            using the following formulae:
+
+
+            North (N) = (”GDM2000 - ”GDM2000 (2009)) x 30
+            East (E)     = (”GDM2000 - ”GDM2000 (2009)) x 30
+            Height (U) = (hGDM2000 - hGDM2000 (2009))
+
+
+
+
+                                             12
+(ii)        Displacement Modelling
+
+
+The differences in coordinate of every GPS station are similarly
+computed between the two systems, i.e. GDM2000 and GDM2000
+(2009) using their respective coordinates in the format of (E and N).
+The coordinate differences are then gridded to derive the Regression
+Coefficient. The gridding method used is the polynomial regression
+with the power to the second order. The surface definition used the
+bi-linear saddle regression coefficient with the following formulae:
+
+
+        Z(E,N,U) = A00 + A01 N + A10 E + A11 EN
+
+
+where,
+
+
+        Z = Value of regression coefficient or the value of displacement
+              correction for each component (i.e. East, North and Up)
+
+
+        E = East coordinate in decimal degree
+
+
+        N = North coordinate in decimal degree
+
+
+
+
+(iii)       Basic Formulae
+
+
+To convert the coordinate in GDM2000 to GDM2000 (2009), the
+following formulae shall be used:
+
+
+GDM2000 (2009)               =     GDM2000 + correction
+
+
+        ”GDM2000 (2009)     =     ”GDM2000 + (ZN / 30)
+
+        ”GDM2000 (2009)     =     ”GDM2000 + (ZE / 30)
+        hGDM2000 (2009)      =     hGDM2000 + ZU
+
+
+
+
+                                  13
+where,
+
+
+         ”    =      Latitude in second of arc
+
+         ”    =      Longitude in second of arc
+         h”    =      Ellipsoidal height in metre
+         ZN    =      Displacement correction in northing
+         ZE    =      Displacement correction in easting
+         ZU    =      Displacement correction in height
+
+
+where,
+
+
+         Z(E,N, U) = A00 + A01 N + A10 E + A11 EN
+         and A00, A01, A10 and A11 are the coefficients of the multiple
+         regression model.
+
+
+
+
+                                  14
+3.4   Test Examples
+
+      (i)    GDM2000 to GDM2000 (2009)
+
+
+                     GDM2000 Coordinate
+
+                Latitude = N 01 51' 27.04635"
+                Longitude = E 102 56' 31.75616"
+                Ellipsoidal Height (h) = 7.724 m
+
+
+
+
+                                                    Multiple
+                            BOX 7
+                                                   Regression
+
+
+
+
+                  GDM2000 (2009) Coordinate
+
+                Latitude = N 01 51' 27.04737"
+                Longitude = E 102 56' 31.75374"
+                Ellipsoidal Height=      7.757 m
+
+
+
+      (ii)   GDM2000 to PMGSN94
+
+                      GDM 2000 Coordinate Set
+
+                  Latitude = N 01 51 ' 27 .04635 "
+                  Longitude = E 102  56 ' 31.75616 "
+                  Ellipsoidal Height (h) =   7 .724 m
+
+
+
+
+                                                         Bursa -Wolf 7-
+                                BOX 2                     Parameter
+                                                        Transformation
+
+
+
+
+                        PMGSN 94 Coordinate
+
+                  Latitude = N 01 51 ' 27.08807 "
+                  Longitude = E 102  56 ' 31.72178 "
+                  Ellipsoidal Height =       7.118 m
+
+
+
+
+                                        15
+(iii) GDM2000 / GDM2000 (2009) to EMGSN97
+
+
+
+
+(iv) GDM2000 to MRT68
+
+             GDM 2000 Coordinate
+
+        Latitude = N 01 51 ' 27 .04635 "
+        Longitude = E 102  56' 31.75616 "
+        Ellipsoidal Height =      7.724 m
+
+
+
+
+                                           Bursa -Wolf
+                     BOX 2                7-Parameter
+                                         Transformation
+
+
+
+
+                MRT Coordinate
+
+        Latitude = N 01 51 ' 27.38567 "
+        Longitude = E 102  56' 37.52660 "
+        Ellipsoidal Height (h) =  2.338 m
+
+
+
+
+                               16
+(v)   GDM2000 / GDM2000 (2009) to BT68 (Sabah)
+
+             GDM2000/GSM2000(2009)
+                  Coordinate
+
+          Latitude = N 06 52' 42.45022"
+          Longitude = E 116 50' 47.58835"
+          Ellipsoidal Height (h) = 52.620 m
+
+
+
+
+                                              Bursa-Wolf
+                       BOX 2                 7-Parameter
+                                            Transformation
+
+
+
+
+             BT68 (Sabah) Coordinate
+
+          Latitude = N 06 52' 46.04669"
+          Longitude = E 116 50' 37.60565"
+          Ellipsoidal Height (h) = 1.693 m
+
+
+
+
+(vi) GDM2000 / GDM2000 (2009) to BT68 (Sarawak)
+
+
+
+
+                            54’ 41.51240”
+                              ‘ 49.44225”
+
+
+
+
+                               17
+(vii) PMGSN94 to MRT68
+
+             PMGSN94 Coordinate
+
+        Latitude = N 01 51 ' 27.08807 "
+        Longitude = E 102  56' 31.72178 "
+        Ellipsoidal Height =      7.118 m
+
+
+
+
+                                               Bursa-Wolf
+                     BOX 2                    6-Parameter
+                                             Transformation
+
+
+
+
+                MRT Coordinate
+
+        Latitude = N 01 51 ' 27.38567 "
+        Longitude = E 102  56' 37.52660 "
+        Ellipsoidal Height (h) =  2.338 m
+
+
+
+
+(viii) EMGSN97 to BT68 (Sabah)
+
+
+
+
+                               18
+(ix) EMGSN97 to BT68 (Sarawak)
+
+
+              EMGSN94 Coordinate
+
+         Latitude = N 01 54' 39.30200"
+         Longitude = E 112 52' 01.25200"
+         Ellipsoidal Height (h) = 977.000 m
+
+
+
+
+                                            Bursa-Wolf
+                      BOX 2                7-Parameter
+                                          Transformation
+
+
+
+
+           BT68 Coordinate (Sarawak)
+
+         Latitude = N 01 51' 41.51179"
+         Longitude = E 112 51' 49.44453"
+         Ellipsoidal Height (h) = 933.784 m
+
+
+
+
+                             19
+4. MAP PROJECTION
+
+
+  4.1    Introduction
+
+
+  4.1.1 Typically, there are many different methods for projecting longitude
+         and latitude in coordinate reference system 1 onto a flat map in the
+         same system:
+
+
+
+
+        No. Coordinate Reference System 1        Map Projection System 1
+
+            Geocentric Datum of Malaysia
+            GDM2000 (2009)
+        1                                        Geocentric Cassini-Soldner
+            Geocentric Datum of Malaysia
+            (GDM2000)
+            Geocentric Datum of Malaysia
+            GDM2000 (2009)                       Geocentric Malayan Rectified Skew
+        2                                        Orthomorhic
+            Geocentric Datum of Malaysia         (Peninsular Malaysia)
+            (GDM2000)
+            Geocentric Datum of Malaysia
+            GDM2000 (2009)                       Geocentric Borneo Rectified Skew
+        3                                        Orthomorhic
+            Geocentric Datum of Malaysia         (Sabah and Sarawak)
+            (GDM2000)
+            Malayan Revised Triangulation        Malayan Rectified Skew
+        4
+            1968 (MRT68)                         Orthomorhic (Peninsular Malaysia)
+            Rectified Skew Orthomorhic
+        5                                        Cassini-SoldnerOld
+            (Peninsular Malaysia)
+                                                 Borneo Rectified Skew Orthomorhic
+        6   Borneo Triangulation 1968 (BT68)
+                                                 (Sabah and Sarawak)
+
+
+
+
+  4.2    Rectified Skew Orthomorphic (RSO) Map Projection
+
+
+  4.2.1 The rectified skew orthomorphic (RSO) map projection (Figure 4) is
+         an oblique Mercator projection developed by Hotine in 1947 (Snyder,
+         1984). This projection is orthomorphic (conformal) and cylindrical. All
+         meridians and parallel are complex curves. Scale is approximately
+
+
+                                      20
+        true along a chosen central line (exactly true along a great circle in its
+        spherical form). It is thus a suitable projection for an area like
+        Switzerland, Italy, New Zealand, Madagascar and Malaysia as well.
+
+
+  4.2.2 The RSO provides an optimum solution in the sense of minimizing
+        distortion whilst remaining conformal for Malaysia. Table 3 tabulates
+        the new geocentric RSO parameters for Peninsular Malaysia and
+        East Malaysia.
+
+
+
+
+Figure 4: Hotine, 1947 (Snyder, 1984), Oblique Mercator (Source: EPSG)
+
+
+
+
+                                      21
+   Table 3: The New Geocentric RSO Projection Parameters
+
+                                        Peninsular                East Malaysia
+                                          RSO                        BRSO
+                                    Ellipsoid Parameters
+
+            Ellipsoid                     GRS 80                     GRS 80
+
+    Semi Major axis, a              6378137.000 Meters         6378137.000 Meters
+         Flattening, 1/f               298.2572221                298.2572221
+                                    Defined Parameters.
+
+      Latitude of Origin, o
+
+
+
+
+                                                                  PE ers
+                                                                    M
+                                                               J U et
+     Longitude of Origin, 
+
+
+
+
+                                                             m am
+    Rectified to Skew Grid, o
+
+
+
+
+                                                          fro par
+                                                        ed n
+    Azimuth of Central Line,
+
+
+
+
+                                                     i n io
+                                                   ta ec t
+              c
+
+                                                 ob r oj
+         Scale factor, k                      be p
+                                            n ed
+                                          ca efin
+
+
+     False Origin (Easting)
+                                            D
+
+
+
+
+     False Origin (Northing)
+
+
+
+
+4.2.3 The notation adopted for use in this section is as follows:
+
+
+       c = latitude of center of the projection.
+       c = longitude of center of the projection.
+       c = azimuth (true) of the center line passing through the center of
+             the projection.
+       c = rectified bearing of the center line.
+       kc = scale factor at the center of the projection.
+        = geographical latitude
+        = geographical longitude
+       to = isometric latitude for = 4
+
+
+                                       k         1  e sin  c
+                    to = log  tan   c   log 
+                                    4 2  2         1  e sin  c
+
+                               or
+
+
+
+
+                                            22
+t = isometric latitude
+o = basic longitude
+a = semi major axis of ellipsoid
+b = semi minor axis of ellipsoid
+f = flattening of ellipsoid
+       f  a  b  / a
+e = eccentricity of ellipsoid
+       e2=(a2 – b2)/a2
+       e12=(a2 – b2)/b2
+ = radius of curvature in the meridian
+
+                     
+         a 1  e 2 / 1  e 2 .Sin 2   3 / 2
+ = radius of curvature in the prime vertical
+
+                       
+                    1  e12 .Cos 2   
+m = scale factor
+mo = scale factor at the origin
+
+ = skew convergence at meridians
+p = distance from polar axis, p   cos
+ R =rectified convergence of meridians
+        R    3652'11.6314"
+u = skew coordinate parallel to initial line
+v = skew coordinate at right angles to initial line
+N=     Northing map coordinate
+E =    East map coordinate
+FE = False Easting at the natural origin.
+FN = False Northing at the natural origin.
+
+
+
+
+                      23
+4.2.4 The Constants of the Projection (Table 4) are given as follows:
+
+
+
+                           1
+       B  1  e12 . cos 4  c 2
+
+                            or
+
+
+
+
+                      1
+       A'  B  o o  2
+
+       C  cosh 1 A   Bt o
+                    po 
+
+
+
+
+      To avoid problems with computation of F, if D<1, make D2 = 1.
+
+
+
+
+       sin  o  0.6 Or
+
+
+
+
+      Basic Longitude:
+
+
+
+
+                                   24
+ Table 4: Constant of Projection
+
+                           Constant of Projection
+                           Peninsular Malaysia             East Malaysia
+                                                                    s
+        Parameter A
+                                                               eter
+                                                             m      M
+        Parameter A'                                     para UPE
+                                                       n     J
+                                                  c tio from
+        Parameter B                             je
+                                           d pro ained
+                                          e     t
+        Parameter C                   efin e ob
+                                     D nb
+   Basic Longitude. o                ca
+
+
+
+
+4.2.5    The projection formulae are as follows:
+
+
+   (a)      Conversion of Geographical to Rectangular and vice versa
+
+
+   Forward Case: To compute (E, N) from a given (, ):
+
+
+
+
+   For the Hotine Oblique Mercator (where the FE and FN values have
+   been specified with respect to the origin of the (u, v) axes):
+
+
+
+
+                                      25
+The rectified skew coordinates are then derived from:
+
+
+
+
+Reverse Case: Compute (, ) from a given (E, N):
+
+
+For the Hotine Oblique Mercator:
+
+
+
+
+Then the other parameters can be calculated.
+
+
+
+
+                               26
+(b)     Convergence of Map Meridians
+
+
+The convergence of the map meridians is defined as the angle
+measured clockwise from True North to the Rectified Grid North, and is
+denoted  R (Figure 5):
+
+
+                  RGN
+         TN
+
+
+
+
+                 R
+
+
+                          Figure 5: Convergence of Map Meridians
+
+
+               R    sin 1  0.6
+                     3652'11.6314"
+
+
+where
+
+
+                          tan  o  sin Bo   sinh Bt  C 
+              tan  
+                              cos Bo    cosh Bt  C 
+
+                                  Bv         Bu
+                          sin          sinh       tan  o
+                                A' mo       A' m
+                      
+                                     Bv           Bu
+                                cos        cosh
+                                    A' mo        A' mo
+
+
+
+
+                                         27
+(c)     Scale Factor at any Point
+
+
+The formulas giving the scale factor “ m ” at any point in terms of
+isometric latitude and longitude and coordinate (v,u) are:
+                        Bu
+                    cosh
+           A' mo      A' mo
+        m
+              p cosh Bt  C 
+
+
+                            Bv
+                        cos
+                A' mo      A' mo
+           
+                   p cos Bo   
+
+
+It can be shown that the initial line of the projection has a scale factor
+that is nearly constant throughout its length.
+
+
+(d)     Scale Factor for a Line
+
+
+The Scale factor for a line can be computed from the formula:
+
+
+        m
+             1
+               m1  4m3  m2 
+             6
+
+where m1 , m2 are the scale factors at the ends of the line and m3 the
+
+scale factor at its mid-point. The scale factor for a line also may be
+evaluated from the following formula:
+
+
+
+        m
+                     A' mo             
+                                       1 
+                                            B2
+           v m cos m cosh B m C   6 A' 2 mo2
+                                                                      
+                                                                       
+                                                    u12  u1u 2  u 22 
+                                                                       
+
+where
+                m and  m are evaluated for the mid-latitude of the line
+                u1 and u 2 are the u - coordinate of the points:
+
+
+
+
+                                     28
+(e)      Arc-to-Chord Correction
+
+
+                 RGN
+      TN
+            R        R
+
+
+
+                                           Figure 8: Arc-to-Chord
+
+
+
+In Figure 6, if  is the true azimuth of a line,  R is the rectified grid
+bearing, then
+            R  R  
+where  is given in seconds by the formula
+
+                                                          
+         
+                    B
+                             v2  v1  tanh  B 2u1  u 2 
+              2 A' mo sin 1"                  2 A' mo 3   
+                      
+                  k12 o sin  o sin 3  sin  o 2 1  2 
+                         o
+where,
+
+
+
+         3 
+                1
+                  21   2  and 1  2  is measured in seconds.
+                3
+
+
+For a line not exceeding 113 km (70 miles) in length, the maximum value
+of the second term of the formula is 0.007”; it can therefore be safely
+neglected.
+
+
+
+
+                                       29
+4.3         Cassini-Soldner Map Projection
+
+
+4.3.1 There are nine state origins used in the coordinate projection in the
+            cadastral system of Peninsular Malaysia. The Cassini-Soldner map
+            projection has been used for over one hundred years and shall
+            continue to be used for cadastral surveys in the new geodetic frame.
+
+
+4.3.2 The mapping equations are as given in Richardus and Adler, 1974
+            and the formulas to derive projected Easting and Northing coordinate
+            are as follows:
+
+
+      (a)      Forward Computation
+
+
+               E = FE + v[A – T(A3/6) - (8 –T + 8C)T * A5/120]
+               N = FN + M – Mo + v*tan[A2/2 + (5 – T + 6C)A4/24]
+
+
+               where,
+                        N, E       =            Computed Cassini coordinate
+                        FE, FN     =            Cassini State origin coordinate
+                        A          =            ( - o)Cos
+               where,
+                              =   Longitude of computation point
+                        o     =   Longitude of state origin
+                              =   Latitude of computation point
+                        T      =   Tan2
+
+                        C      =       e2
+                                            2
+                                                Cos 2
+                                   (1  e )
+
+                        V      =   Radius of curvature in prime vertical
+
+                               =                 a
+                                    (1  e Sin 2 )1/ 2
+                                            2
+
+
+
+
+                                            30
+               M        =          Meridianal arc distance
+                        =          a[1 – e2/4 – 3e4/64 – 5e6/256-..) - (3e2/8 +
+                                   3e4/32 + 45e6/1024 + …)sin2 + (15e4/256
+                                   + 45e6/1024 +…)sin4 - (35e6/3072 +
+                                   …)sin6 ..]
+               with  is in radians.
+
+
+               Mo       =          the value of M calculated for the latitude of
+                                   the chosen origin.
+
+
+(b)   Reverse Computation
+
+
+                   v1Tan 1  D 2              D4 
+        1                     (1  3T 1)     )
+                      1  2                   24
+                                                  
+                        D3                 D5 
+         0  D  T 1     (1  3T 1)T 1     / Cos 1
+                         3                  15
+                                              
+      where,
+      1       =        1 + (3e1/2 – 27e13/32+ ..)Sin21 +(21e12/16 -
+                        55e14/32 + ..)Sin41 + (151e13/96 + …)Sin61 +
+                        (1097e14/512 - …)Sin81 + …
+
+      1       =              a (1  e 2 )
+                        (1  e 2 Sin 21) 3 / 2
+
+      v1       =                   a
+                        (1  e Sin 21)1 / 2
+                               2
+
+
+
+
+      where,
+
+                        1  (1  e 2 )1 / 2
+      e1       =
+                        1  (1  e 2 )1 / 2
+
+                                                  M1
+      1       =
+                        a(1  e 2 / 4  3e 4 / 64  5e 6 / 256  ...)
+
+
+
+
+                                             31
+      M1       =       Mo + (N – FN)
+              =        Mo is the value of M calculated for the latitude of the
+                       origin
+      T1       =       tan21
+      D        =       (E – FE)/v1
+
+
+
+
+(c)   Scale and Arc-to-Chord Correction for Cassini Projection
+
+            D = D'
+
+                                                          B'
+
+
+
+
+                                                           B
+
+
+                                  s'
+
+
+                   
+
+            o = T                          s
+
+            =t
+                                  AB
+
+            A = A'
+
+
+              Figure 7: Scale and Arc-to-Chord
+
+
+      Refer to Figure 7,
+
+
+      AB     = (t – T)" = ((Nb – Na)(Eb + 2Ea))/(6R2.Sin1")
+      where,
+               Na, Nb, Ea, Eb           =       Cassini Coordinate
+                       (t – T)"         =       Arc-to-Chord
+
+
+      Bearing correction:-
+      ( - )"         = - ((Sino.Coso)/(6R2.Sin1"))E2
+
+
+
+                                     32
+         where,
+                  E2   = (E2a + EaEb + E2b)
+         Linear correction:-
+         s'       = s + [((Cos2o)/(6R2))E2]s
+
+
+         Projected Coordinate on Cassini:-
+         Eb       = Ea + s'.Sin
+         Nb       = Na + s'.Cos
+
+
+
+
+4.4   Polynomial Function
+
+      The relationship between the MRSO coordinate and the Cassini
+      SoldnerOld is defined by a series of polynomial function which make
+      use of the coordinate of the origin of both projections for each state in
+      Peninsular Malaysia. The following are the formulae used:
+
+      N(MRSO)= ∆N(CAS) + N(OMRSO) + (R1+XA1+YA2+XYA3+X2A4+Y2A5)
+      E(MRSO)= ∆E(CAS) + E(OMRSO) + (R2+XB1+YB2+XYB3+X2B4+Y2B5)
+      N(CAS)= ∆N(MRSO) + N(OCAS) - (R1+XA1+YA2+XYA3+X2A4+Y2A5)
+      E(CAS)= ∆E(MRSO) + E(OCAS) - (R2+XB1+YB2+XYB3+X2B4+Y2B5)
+
+      where
+         N(MRSO) : MRSO Coordinate in North Component
+         E(MRSO) : MRSO Coordinate in East Component
+         N(CAS) : Cassini Coordinate in North Component
+         E(CAS) : Cassini Coordinate in East Component
+         ∆N(CAS) : Cassini Coordinate - Cassini Coordinate of Origin (North)
+         ∆E(CAS) : Cassini Coordinate - Cassini Coordinate of Origin (East)
+         ∆N(MRSO) : RSO Coordinate - RSO Coordinate of Origin (North)
+         ∆E(MRSO) : RSO Coordinate - RSO Coordinate of Origin (East)
+
+         X : ∆N(CAS)/10000 or ∆N(MRSO)/10000
+         Y : ∆E(CAS)/10000 or ∆E(MRSO)/10000
+
+      All values of the coordinates must be in unit chains (use 0.11678249
+      as the multiplying factor to convert from metres)
+
+
+                                     33
+           4.5      Re-definition of State Origins in GDM2000 and GDM2000 (2009)
+
+
+                    In order to prepare the geodetic infrastructure fully for the
+                    implementation of e-Kadaster, the re-definition of the nine (9) state
+                    cadastral origins need to be carried out. In this regard, JUPEM had
+                    successfully carried out GPS observations at all the origins in August
+                    and October of 2005 and the results are given in Table 5.
+
+
+
+         Table 5:    Re-definition of State Cadastral Origins in GDM2000 and
+                     GDM2000 (2009) Coordinates
+                                                 GDM2000 (2009)
+                          Station                                               Cassini-Soldner
+     State                                             GDM2000
+                         Location
+                                        Latitude (North)   Longitude (East)   Northing   Easting
+                                        2 02’ 33.20279” 103 33’ 39.83599”
+Johor                 Gunung Belumut                                            0.000     0.000
+                                        2 02’ 33.20196” 103 33’ 39.83730”
+Negeri Sembilan                         2 42’ 43.63412” 101 56’ 22.92628”
+                      Gun Hill                                                  0.000     0.000
+Melaka                                  2 42’ 43.63383” 101 56’ 22.92969”
+                                        3 42’ 38.69308” 102 26’ 04.60447”
+Pahang                Gunung Sinyum                                             0.000     0.000
+                                        3 42’ 38.69263” 102 26’ 04.60772”
+                                        3 40’ 48.37751” 101 30’ 24.48130”
+Selangor              Bukit Asa                                                 0.000     0.000
+                                        3 40’ 48.37778” 101 30’ 24.48581”
+                      Gunung Gajah      4 56’ 44.97144” 102 53’ 37.00068”
+Terengganu                                                                      0.000     0.000
+                      Trom              4 56’ 44.97184” 102 53’ 37.00496”
+Pulau Pinang                            5 25’ 15.20204” 100 20’ 40.75188”
+                      Fort Cornwallis                                           0.000     0.000
+Seberang Perai                          5 25’ 15.20433” 100 20’ 40.76024”
+Kedah                                   5 57’ 52.81981” 100 38’ 10.93028”
+                      Gunung Perak                                              0.000     0.000
+Perlis                                  5 57’ 52.82155” 100 38’ 10.93860”
+                      Gunung Hijau      4 51’ 32.64361” 100 48’ 55.46334”
+Perak                                                                           0.000     0.000
+                      Larut             4 51’ 32.64488” 100 48’ 55.47038”
+                      Bukit Panau       5 53’ 37.07908” 102 10’ 32.24004”
+Kelantan                                                                        0.000     0.000
+                      (Baru)            5 53’ 37.07975” 102 10’ 32.24529”
+
+
+
+
+                                                  34
+4.6   Test Examples
+
+
+      (i)   GDM2000 (2009) to Geocentric Cassini (2009)
+
+                         GDM2000 (2009)
+                           Coordinate
+
+                 Latitude = N 06 08' 22.98682 "
+                 Longitude = E 100 23' 6.56827"
+                 Ellipsoidal Height =  -10 .183 m
+
+
+
+
+                                                Cassini-Soldner
+                             BOX 6
+                                                  Projection
+
+
+
+
+                    Geocentric Cassini (2009)
+                    Coordinate (Kedah/Perlis)
+
+                    Northing = 19364.3084 m
+                    Easting = -27805.4141 m
+
+
+
+
+      (ii) GDM2000 to Geocentric Cassini
+
+
+                        GDM2000 Coordinate
+
+                  Latitude = N 06 08' 22.98892"
+                  Longitude = E 100 23' 6.57684"
+
+
+
+
+                               BOX 6                Cassini-Soldner
+                                                      Projection
+
+
+
+
+                  Geocentric Cassini Coordinate
+                         (Kedah/Perlis)
+
+                      Northing = 19364.3195 m
+                      Easting = -27805.4063 m
+
+
+
+
+                                    35
+(iii)   GDM2000 (2009) to Geocentric MRSO (2009)
+
+
+                   GDM2000 (2009)
+                     Coordinate
+
+           Latitude = N 06 8' 22.98682 "
+           Longitude = E 100  23' 6.56827"
+           Ellipsoidal Height =    -10.183 m
+
+
+
+
+                                           Oblique Mercator
+                         BOX 6
+                                               Projection
+
+
+
+
+               Geocentric RSO (2009)
+                    Coordinate
+
+              Northing   = 679690 .850 m
+              Easting    = 266843 .634 m
+
+
+
+
+(iv)    GDM2000 to Geocentric MRSO
+
+
+                   GDM2000 Coordinate
+
+             Latitude = N 06 8' 22.98892"
+             Longitude = E 100 23' 6.57684"
+
+
+
+
+                                                Oblique Mercator
+                            BOX 6                  Projection
+
+
+
+
+               Geocentric RSO Coordinate
+
+                 Northing   = 679690.914 m
+                 Easting    = 266843.898 m
+
+
+
+
+                                 36
+(v)    GDM2000 / GDM2000 (2009) to BRSO
+
+
+                 GDM2000 Coordinate
+
+            Latitude = N 06 52' 42.45022"
+            Longitude = E 116 50' 47.58835"
+
+
+
+
+                          BOX 6            Oblique Mercator
+                                              Projection
+
+
+
+
+              Geocentric RSO Coordinate
+
+               Northing   = 762081.047 m
+               Easting    = 793704.631 m
+
+
+
+
+(vi)   MRT68 to MRSO
+
+
+                   MRT Coordinate
+
+            Latitude = N 06 8' 24.50917"
+            Longitude = E 100 23' 11.20955"
+
+
+
+
+                          BOX 6            Oblique Mercator
+                                              Projection
+
+
+
+
+                  MRSO Coordinate
+
+               Northing   = 679686.405 m
+               Easting    = 267038.511 m
+
+
+
+
+                             37
+(vii)   MRSO to Cassini Soldner
+
+
+                   MRSO Coordinate
+
+                Northing   = 679686.405 m
+                Easting    = 267038.511 m
+
+
+
+
+                                                Polynomial
+                           BOX 4              Transformation
+                                                Coefficient
+
+
+
+
+               Cassini-Soldner Coordinate
+                     (Kedah/Perlis)
+
+                Northing = 19364.884 m
+                Easting = -27807.589 m
+
+
+
+
+(viii) BT68 to BRSO
+
+
+                    BT68 Coordinate
+
+             Latitude = N 06 52' 46.04669"
+             Longitude = E 116 50' 37.60565"
+
+
+
+
+                           BOX 6            Oblique Mercator
+                                               Projection
+
+
+
+
+                   BRSO Coordinate
+
+                Northing   = 762132.514 m
+                Easting    = 793326.383 m
+
+
+
+
+                              38
+5   CONCLUSION
+
+     5.1   The determination of a position requires the choice of a
+           coordinate     reference   system.    Until   recently,   an        in-depth
+           knowledge of coordinates and datums was generally confined to
+           users with specialised knowledge in surveying. However, the
+           development of techniques such as GPS has made available
+           entirely new method of acquiring accurate coordinates. A situation
+           now exists where it is common for a user acquiring data to be
+           using a set of coordinates that is completely different to the one in
+           which the data will be ultimately required.
+
+
+     5.2   For this reason and with the availability of various systems in
+           Malaysia,      JUPEM   has      produced   various   sets      of    datum
+           transformation and map projection parameters to relate the
+           different types of coordinate. This technical guide is designed for
+           those dealing with coordinates as a practical solution to the
+           problems that may be encountered with datums and map
+           projections.
+
+
+     5.3   The parameter values relating to different coordinate reference
+           systems are derived from standard coordinate conversion
+           formulae, Bursa-Wolf transformation tormulae and multiple
+           regression model. In addressing the effects of plate tectonic
+           motion as well as natural disasters particularly earthquakes,
+           JUPEM will continue to monitor the geodetic infrastructures for
+           any significant displacement and produce up-dated parameters to
+           relate the various coordinates accurately and timely.
+
+
+
+
+                                      39
+REFERENCES
+
+
+Bowring, B.R. (1985), The accuracy of geodetic latitude and height equations,
+Survey Review 28(218): 202-206.
+
+
+Burford, B.J. (1985), A further examination of datum transformation parameters
+in Australia The Australian Surveyor, vol.32 no. 7, pp. 536-558.
+
+
+Bursa, M. (1962), The theory of the determination of the non-parallelism of the
+minor axis of the reference ellipsoid and the inertial polar axis of the Earth, and
+the planes of the initial astronomic and geodetic meridians from observations of
+artificial Earth Satellites, Studia Geophysica et Geodetica, no. 6, pp. 209-214.
+
+
+Defence Mapping Agency (DMA), (1987), Department of defence World
+Geodetic System 1984: its definition and relationship with local geodetic
+systems (second edition). Technical report no. 8350.2, Defence Mapping
+Agency, Washington.
+
+
+Heiskanen and Moritz (1967), Physical Geodesy, W. H Freeman and
+Company, San Francisco, USA.
+
+
+Richardus, Peter, and Adler, R. K., (1974), Map Projections for Geodesists,
+Cartographers and Geographers: Amsterdam, North-Holland Pub. Co.
+
+
+Snyder, J.P. (1984), Map projections used by the U.S. Geological Survey.
+Geological Survey Bulletin 1532, U.S. Geological Survey.
+
+
+Wolf, H. (1963), Geometric connection and re-orientation of three-dimensional
+triangulation nets. Bulletin Geodesique. No, 68, pp165-169.
+
+
+
+
+                                        40
+

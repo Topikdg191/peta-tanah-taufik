@@ -47,3 +47,8 @@ Buka laman ini, kemudian:
 
 App bernama **Peta Lot TRG**. Untuk tukar nama, sunting `short_name` dalam `manifest.webmanifest`
 dan `apple-mobile-web-app-title` dalam `index.html`. Ikon ada dalam folder `icons/`.
+
+## App Ukur Kadaster
+
+Folder `ukur/` mengandungi app berasingan untuk kerja ukur kadaster (buku kerja luar, tutupan, pelan, DXF dan laporan).
+Buka `/ukur/` pada laman yang sama. Butiran dalam `ukur/README.md`.
