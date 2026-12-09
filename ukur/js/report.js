@@ -96,6 +96,7 @@ export function buildReport(p, res) {
     sum.push(`<h3>Amaran</h3><ul>${[...res.errors, ...res.warnings].map(w => `<li>${esc(w)}</li>`).join('')}</ul>`);
   }
   sum.push(`<p class="sig">Disediakan oleh: ____________________________ &nbsp; Tarikh: ______________</p>`);
+  sum.push(`<p class="disc">Dijana oleh app Ukur Kadaster (alat bantu kiraan, bukan perisian diluluskan JUPEM). Hasil mesti disemak dan disahkan oleh Jurukur Tanah Berlesen.</p>`);
   parts.push(`<section class="pg sum">${sum.join('')}</section>`);
   return `<div class="report">${parts.join('')}</div>`;
 }

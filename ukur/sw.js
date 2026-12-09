@@ -1,5 +1,5 @@
 // Simpan semua fail app supaya boleh digunakan tanpa internet. Data projek berada dalam IndexedDB peranti.
-const CACHE = 'ukur-kadaster-v1';
+const CACHE = 'ukur-kadaster-v2';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/angles.js', 'js/compute.js', 'js/dxf.js', 'js/plan.js', 'js/report.js', 'js/db.js', 'js/sample.js',
   'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];

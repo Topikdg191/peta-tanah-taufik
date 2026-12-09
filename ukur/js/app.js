@@ -10,6 +10,20 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const app = $('#app');
+export const PENAFIAN = 'App ini ialah alat bantu kiraan dan lukisan sahaja. Ia bukan perisian yang diluluskan oleh JUPEM. ' +
+  'Semua hasil (bering, jarak, tikaian, koordinat, keluasan, pelan dan laporan) mesti disemak oleh Jurukur Tanah Berlesen sebelum digunakan. ' +
+  'Tanggungjawab ke atas ukuran, pematuhan PUK 2009 dan pekeliling KPUP, serta penyerahan kepada JUPEM kekal pada Jurukur Tanah Berlesen. ' +
+  'Pembangun app tidak bertanggungjawab atas sebarang kesilapan atau kerugian akibat penggunaan app ini.';
+const PENAFIAN_KEY = 'ukur-penafian-v1';
+function showPenafian(force = false) {
+  if (!force && localStorage.getItem(PENAFIAN_KEY)) return;
+  const ov = document.createElement('div');
+  ov.className = 'modal-ov';
+  ov.innerHTML = `<div class="modal"><h2>Penafian</h2><p>${PENAFIAN}</p>
+    <button class="btn primary" id="pen-ok">Saya faham dan bersetuju</button></div>`;
+  document.body.append(ov);
+  $('#pen-ok').onclick = () => { localStorage.setItem(PENAFIAN_KEY, new Date().toISOString()); ov.remove(); };
+}
 const MARKS = ['Pkt', 'BKL', 'BKB', 'BT', 'PB', 'PL', 'PpBB', 'CRM', 'TT', 'Lain'];
 const TABS = [
   ['fahrasat', 'Fahrasat'], ['fail', 'DXF & PDF'], ['datum', 'Datum & DFT'], ['terabas', 'Terabas'],
@@ -110,7 +124,9 @@ async function home() {
         <div class="muted">Lot ${esc(p.fahrasat?.noLot || '—')} · ${esc(p.fahrasat?.mukim || '')} ${esc(p.fahrasat?.daerah || '')}</div>
         <div class="muted small">${(p.obs || []).length} cerapan · ${KELAS[p.fahrasat?.kelas]?.nama || ''} · dikemas kini ${new Date(p.updated || p.created).toLocaleString('ms-MY')}</div>
         <button class="del" data-del="${p.id}" title="Padam">✕</button>
-      </a>`).join('')}</div>`;
+      </a>`).join('')}</div>
+    <p class="disclaimer"><b>Penafian:</b> ${PENAFIAN} <a href="#" id="pen-show">Papar</a></p>`;
+  $('#pen-show').onclick = e => { e.preventDefault(); showPenafian(true); };
   $('#new').onclick = async () => { const p = blankProject(); await db.saveProject(p); location.hash = `#/p/${p.id}/fahrasat`; };
   $('#sample').onclick = async () => { const p = { ...blankProject(), ...sampleProject(), id: uid(), created: Date.now(), files: {} }; await db.saveProject(p); location.hash = `#/p/${p.id}/terabas`; };
   $('#imp').onchange = e => importBackup(e.target.files[0]);
@@ -622,4 +638,5 @@ const net = () => { $('#net').textContent = navigator.onLine ? '' : 'Luar talian
 window.addEventListener('online', net); window.addEventListener('offline', net); net();
 db.persist();
 if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+showPenafian();
 route();
