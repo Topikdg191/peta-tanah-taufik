@@ -9,12 +9,13 @@ Sunting `data/lots.json`. Setiap lot satu blok `{ ... }`, dipisahkan dengan koma
 | Medan | Contoh | Nota |
 |---|---|---|
 | lot | "Lot 1481" | |
-| kawasan | "Serada, Marang" | |
 | negeri | "Terengganu" | |
-| kategori | "Pertanian" | Pertanian / Bangunan / Perusahaan |
+| daerah | "Marang" | Besut / Setiu / Kuala Nerus / Kuala Terengganu / Marang / Hulu Terengganu / Dungun / Kemaman |
+| mukim | "Serada" | |
+| jenis | "Pertanian" | Tanah lot / Pertanian / Lot banglo / Lot semi-D / Rumah teres / Rumah sewa / Projek perumahan |
 | status | "Belum terjual" | Belum terjual / Tempahan / Terjual |
 | luas, unit | 2, "ekar" | unit: ekar / kps / hektar |
-| harga | 38000 | RM, tanpa koma |
+| harga | 38000 | RM, tanpa koma (Rumah sewa: sewa sebulan) |
 | lat, lng | 5.250111, 103.058471 | dari Google Maps |
 | sempadan | [[5.2505,103.058],[5.2502,103.059],...] | pilihan: titik sudut lot |
 

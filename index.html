@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Peta Lot Tanah</title>
-<meta name="claude:search" content="Peta lot tanah untuk projek hartanah: setiap lot ditanda pada peta titik dengan warna status jualan. Tapis ikut julat harga, kawasan, kategori tanah dan status, susun ikut harga atau keluasan, serta tambah, sunting dan padam lot. Seperti senarai inventori ejen hartanah dengan peta.">
+<meta name="claude:search" content="Peta lot tanah untuk projek hartanah: setiap lot ditanda pada peta titik dengan warna status jualan. Tapis ikut daerah, mukim, no. lot, jenis hartanah, julat harga dan status, dan susun ikut harga atau keluasan. Seperti senarai inventori ejen hartanah dengan peta.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -56,9 +56,9 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 </header>
 
 <style>
-.filters{display:grid;grid-template-columns:2fr repeat(3,minmax(0,1fr));gap:10px;padding:12px;background:var(--card);border-radius:14px}
+.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px;background:var(--card);border-radius:14px}
 .filters label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute);font-weight:500}
-.filters input,.filters select{min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.filters select:disabled{opacity:.8}.filters input,.filters select{min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
 .range{display:flex;gap:6px;align-items:center}.range input{width:100%}
 .chips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
 .chip{min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:14px}
@@ -67,9 +67,11 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 </style>
 <section class="wrap">
   <div class="filters">
-    <label class="q">Cari (no. lot, projek, kawasan, nota)<input id="fQ" type="search" placeholder="cth: Marang, Lot 1481"></label>
-    <label>Kawasan<select id="fArea"><option value="">Semua kawasan</option></select></label>
-    <label>Kategori tanah<select id="fCat"><option value="">Semua</option><option>Pertanian</option><option>Bangunan</option><option>Perusahaan</option></select></label>
+    <label>Negeri<select id="fNeg" disabled><option>Terengganu</option></select></label>
+    <label>Daerah<select id="fDae"><option value="">Semua daerah</option><option>Besut</option><option>Setiu</option><option>Kuala Nerus</option><option>Kuala Terengganu</option><option>Marang</option><option>Hulu Terengganu</option><option>Dungun</option><option>Kemaman</option></select></label>
+    <label>Mukim<select id="fMuk"><option value="">Semua mukim</option></select></label>
+    <label>No. lot<input id="fLot" type="search" placeholder="cth: 1481"></label>
+    <label>Jenis hartanah<select id="fJen"><option value="">Semua jenis</option><option>Tanah lot</option><option>Pertanian</option><option>Lot banglo</option><option>Lot semi-D</option><option>Rumah teres</option><option>Rumah sewa</option><option>Projek perumahan</option></select></label>
     <label>Susun ikut<select id="fSort">
       <option value="pa">Harga: rendah → tinggi</option><option value="pd">Harga: tinggi → rendah</option>
       <option value="aa">Keluasan: kecil → besar</option><option value="ad">Keluasan: besar → kecil</option>
@@ -143,11 +145,11 @@ const bLayer=L.layerGroup().addTo(map);
 const layer=L.layerGroup().addTo(map);
 
 function filtered(){
-  const q=$('fQ').value.trim().toLowerCase(),a=$('fArea').value,c=$('fCat').value;
+  const lq=$('fLot').value.trim().toLowerCase().replace(/^(lot|pt)\s*/,''),d=$('fDae').value,m=$('fMuk').value,j=$('fJen').value;
   const mn=parseFloat($('fMin').value),mx=parseFloat($('fMax').value);
-  let r=lots.filter(l=>(!status||l.status===status)&&(!a||l.kawasan===a)&&(!c||l.kategori===c)
+  let r=lots.filter(l=>(!status||l.status===status)&&(!d||l.daerah===d)&&(!m||l.mukim===m)&&(!j||l.jenis===j)
     &&(isNaN(mn)||+l.harga>=mn)&&(isNaN(mx)||+l.harga<=mx)
-    &&(!q||[l.lot,l.projek,l.kawasan,l.negeri,l.nota].join(' ').toLowerCase().includes(q)));
+    &&(!lq||String(l.lot).toLowerCase().includes(lq)));
   const s=$('fSort').value,f={pa:(x,y)=>x.harga-y.harga,pd:(x,y)=>y.harga-x.harga,aa:(x,y)=>toKps(x)-toKps(y),ad:(x,y)=>toKps(y)-toKps(x),ua:(x,y)=>x.harga/toKps(x)-y.harga/toKps(y),n:(x,y)=>(y.dibuat||0)-(x.dibuat||0)}[s];
   return r.sort(f);
 }
@@ -157,9 +159,9 @@ function render(){
   const by=s=>lots.filter(l=>l.status===s);
   $('sOk').textContent=by('Belum terjual').length;$('sHold').textContent=by('Tempahan').length;$('sSold').textContent=by('Terjual').length;
   $('sVal').textContent=rmShort(by('Belum terjual').concat(by('Tempahan')).reduce((t,l)=>t+(+l.harga||0),0));
-  const areas=[...new Set(lots.map(l=>l.kawasan).filter(Boolean))].sort();
-  const cur=$('fArea').value;
-  $('fArea').innerHTML='<option value="">Semua kawasan</option>'+areas.map(a=>`<option${a===cur?' selected':''}>${esc(a)}</option>`).join('');
+  const dsel=$('fDae').value,cur=$('fMuk').value;
+  const muks=[...new Set(lots.filter(l=>!dsel||l.daerah===dsel).map(l=>l.mukim).filter(Boolean))].sort();
+  $('fMuk').innerHTML='<option value="">Semua mukim</option>'+muks.map(a=>`<option${a===cur?' selected':''}>${esc(a)}</option>`).join('');
   const dl=$('areaList');if(dl)dl.innerHTML='';
   const r=filtered();
   $('count').textContent=r.length+' daripada '+lots.length+' lot';
@@ -167,8 +169,8 @@ function render(){
     <article class="lot" style="--c:${COL[l.status]||'#888'}">
       <span class="badge">${esc(l.status)}${l.contoh?' · contoh':''}</span>
       <h3>${esc(l.lot)}${l.projek?' · '+esc(l.projek):''}</h3>
-      <div class="price num">${+l.harga?rm(+l.harga):'Harga belum diisi'}</div>
-      <div class="meta">${esc(l.kawasan)}${l.negeri?', '+esc(l.negeri):''} · ${esc(l.kategori)}</div>
+      <div class="price num">${+l.harga?rm(+l.harga)+(l.jenis==='Rumah sewa'?'/bulan':''):'Harga belum diisi'}</div>
+      <div class="meta">${esc(l.jenis||'')}</div><div class="meta">Mukim ${esc(l.mukim||'-')}, ${esc(l.daerah||'-')}, ${esc(l.negeri||'Terengganu')}</div>
       <div class="meta num">${esc(luasTxt(l))}${u?' · RM'+u.toFixed(2)+'/kps':''}</div>
       ${l.nota?`<div class="meta">${esc(l.nota)}</div>`:''}
       <div class="acts">${g?`<a href="${g}" target="_blank" rel="noopener">Buka di Google Maps</a><button type="button" data-fly="${esc(l.id)}">Lihat di peta</button>`:''}</div>
@@ -177,15 +179,16 @@ function render(){
   r.forEach(l=>{if(Array.isArray(l.sempadan)&&l.sempadan.length>2){L.polygon(l.sempadan,{color:COL[l.status]||'#888',weight:3,fillOpacity:.25}).addTo(bLayer);}
     if(l.lat==null||l.lng==null)return;const g=gmap(l);
     L.circleMarker([l.lat,l.lng],{radius:9,color:'#fff',weight:2,fillColor:COL[l.status]||'#888',fillOpacity:.95})
-     .bindPopup(`<b>${esc(l.lot)}</b><br>${esc(l.kawasan)} · ${esc(l.kategori)}<br>${esc(luasTxt(l))}<br><b>${+l.harga?rm(+l.harga):'Harga belum diisi'}</b> · ${esc(l.status)}<br><a href="${g}" target="_blank" rel="noopener">Google Maps</a>`)
+     .bindPopup(`<b>${esc(l.lot)}</b> · ${esc(l.jenis||'')}<br>Mukim ${esc(l.mukim||'-')}, ${esc(l.daerah||'-')}<br>${esc(luasTxt(l))}<br><b>${+l.harga?rm(+l.harga):'Harga belum diisi'}</b> · ${esc(l.status)}<br><a href="${g}" target="_blank" rel="noopener">Google Maps</a>`)
      .bindTooltip(esc(l.lot),{direction:'top',offset:[0,-8]}).addTo(layer);pts.push([l.lat,l.lng]);});
   if(pts.length)map.fitBounds(pts,{padding:[40,40],maxZoom:13});
 }
 
-['fQ','fMin','fMax'].forEach(i=>$(i).addEventListener('input',render));
-['fArea','fCat','fSort'].forEach(i=>$(i).addEventListener('change',render));
+['fLot','fMin','fMax'].forEach(i=>$(i).addEventListener('input',render));
+['fMuk','fJen','fSort'].forEach(i=>$(i).addEventListener('change',render));
+$('fDae').addEventListener('change',()=>{$('fMuk').value='';render();});
 $('stChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
-  if(b.id==='clearF'){['fQ','fMin','fMax'].forEach(i=>$(i).value='');$('fArea').value='';$('fCat').value='';status='';}
+  if(b.id==='clearF'){['fLot','fMin','fMax'].forEach(i=>$(i).value='');['fDae','fMuk','fJen'].forEach(i=>$(i).value='');status='';}
   else status=b.dataset.s;
   document.querySelectorAll('#stChips [data-s]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.s===status));render();});
 $('list').addEventListener('click',e=>{const f=e.target.closest("[data-fly]");
